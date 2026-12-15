@@ -4,10 +4,13 @@
 const KEY = 'mufradat.v1';
 const INTERVALS = { 1: 2, 2: 5, 3: 10, 4: 21, 5: 45 }; // days until next review, by box
 const DAILY_REVIEW_CAP = 20;
+// Address of the Cloudflare Worker in push-worker/ (no trailing slash). Empty = reminders not set up yet.
+const PUSH_SERVER = '';
 
 let WORDS = [];
 let META = {};
 let state = loadState();
+const push = { status: 'unknown', busy: false, vapid: null, note: '' };
 const ui = { tab: 'today', focusId: null, revealed: false, showTr: {}, detailId: null, search: '', track: 'all', group: false, msg: '' };
 
 /* ---------- storage ---------- */
@@ -218,6 +221,7 @@ function renderLearned() {
     ['quranic', 'islamic', 'msa'].map((t) => '<option value="' + t + '"' + (ui.track === t ? ' selected' : '') + '>' + ({ quranic: 'Quranic', islamic: 'Islamic', msa: 'General MSA' }[t]) + '</option>').join('') +
     '</select><label class="chk"><input type="checkbox" id="group"' + (ui.group ? ' checked' : '') + '> Group by root</label></div>' +
     '<div id="learned-list">' + learnedListHtml() + '</div>' +
+    reminderHtml() +
     '<details class="settings"><summary>Settings and backup</summary>' +
     '<button class="btn" data-action="export">Export progress</button>' +
     '<button class="btn" data-action="import">Import progress</button>' +
@@ -231,6 +235,103 @@ function renderLearned() {
     '</details>' +
     '<p class="credit">' + esc(META.quran_text || '') + '</p>';
   return h;
+}
+
+/* ---------- daily reminder (web push) ---------- */
+function isStandalone() {
+  return window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
+}
+function pushSupported() {
+  return 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+}
+function b64ToBytes(s) {
+  const bin = atob(s.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((s.length + 3) % 4));
+  return Uint8Array.from(bin, (c) => c.charCodeAt(0));
+}
+function postPush(path, body) {
+  return fetch(PUSH_SERVER + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+    .then((r) => r.json().then((j) => { if (!r.ok) throw new Error(j.error || 'HTTP ' + r.status); return j; }));
+}
+
+function reminderHtml() {
+  let h = '<section class="card reminder"><h3>Daily reminder</h3>';
+  if (!PUSH_SERVER) {
+    h += '<p class="empty">The reminder server is not set up yet.</p>';
+  } else if (!pushSupported() || !isStandalone()) {
+    h += '<p class="empty">Open Mufradat from its Home Screen icon to turn on the 8:30 AM reminder. (Add it with Share › Add to Home Screen in Safari. Needs iOS 16.4 or later.)</p>';
+  } else if (Notification.permission === 'denied') {
+    h += '<p class="empty">Notifications are blocked. Turn them on in iPhone Settings › Notifications › Mufradat, then come back here.</p>';
+  } else if (push.status === 'on') {
+    h += '<p>On · every day at 8:30 AM on this device.</p>' +
+      '<button class="btn" data-action="pushtest"' + (push.busy ? ' disabled' : '') + '>Send a test notification</button>' +
+      '<button class="btn" data-action="pushoff"' + (push.busy ? ' disabled' : '') + '>Turn off</button>';
+  } else {
+    h += '<p>Get a notification at 8:30 AM every day so you don\'t forget today\'s word.</p>' +
+      '<button class="btn primary" data-action="pushon"' + (push.busy ? ' disabled' : '') + '>Turn on daily reminder</button>';
+  }
+  if (push.note) h += '<p class="note">' + esc(push.note) + '</p>';
+  return h + '</section>';
+}
+
+function refreshPush() {
+  if (!PUSH_SERVER || !pushSupported()) return;
+  if (!push.vapid) {
+    fetch(PUSH_SERVER + '/vapid').then((r) => r.json()).then((j) => { push.vapid = j.publicKey; }).catch(() => {});
+  }
+  navigator.serviceWorker.ready
+    .then((reg) => reg.pushManager.getSubscription())
+    .then((sub) => {
+      const was = push.status;
+      push.status = sub ? 'on' : 'off';
+      if (sub) postPush('/subscribe', { subscription: sub.toJSON() }).catch(() => {}); // keep the server's copy fresh
+      if (was !== push.status && ui.tab === 'learned') render();
+    })
+    .catch(() => {});
+}
+
+function pushOn() {
+  push.busy = true; push.note = ''; render();
+  // Ask for permission straight away: iOS only allows it right after a tap.
+  Notification.requestPermission()
+    .then((perm) => {
+      if (perm !== 'granted') throw new Error('Notifications were not allowed.');
+      const key = push.vapid
+        ? Promise.resolve(push.vapid)
+        : fetch(PUSH_SERVER + '/vapid').then((r) => r.json()).then((j) => (push.vapid = j.publicKey));
+      return Promise.all([navigator.serviceWorker.ready, key]);
+    })
+    .then(([reg, key]) => reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToBytes(key) }))
+    .then((sub) => postPush('/subscribe', { subscription: sub.toJSON() }))
+    .then(() => { push.status = 'on'; push.note = 'Reminder is on. Tap "Send a test notification" to check it works.'; })
+    .catch((err) => { push.note = 'Could not turn on the reminder: ' + (err && err.message || err); })
+    .then(() => { push.busy = false; render(); });
+}
+
+function pushOff() {
+  push.busy = true; push.note = ''; render();
+  navigator.serviceWorker.ready
+    .then((reg) => reg.pushManager.getSubscription())
+    .then((sub) => {
+      if (!sub) return;
+      const endpoint = sub.endpoint;
+      return sub.unsubscribe().then(() => postPush('/unsubscribe', { endpoint }).catch(() => {}));
+    })
+    .then(() => { push.status = 'off'; push.note = 'Reminder is off on this device.'; })
+    .catch((err) => { push.note = 'Could not turn off the reminder: ' + (err && err.message || err); })
+    .then(() => { push.busy = false; render(); });
+}
+
+function pushTest() {
+  push.busy = true; push.note = ''; render();
+  navigator.serviceWorker.ready
+    .then((reg) => reg.pushManager.getSubscription())
+    .then((sub) => {
+      if (!sub) throw new Error('This device is not subscribed. Turn the reminder on again.');
+      return postPush('/test', { endpoint: sub.endpoint });
+    })
+    .then((r) => { push.note = r.ok ? 'Test sent. It should arrive in a few seconds.' : 'The push service answered ' + r.status + '.'; })
+    .catch((err) => { push.note = 'Test failed: ' + (err && err.message || err); })
+    .then(() => { push.busy = false; render(); });
 }
 
 function learnedListHtml() {
@@ -361,6 +462,9 @@ document.addEventListener('click', (e) => {
     case 'close': ui.detailId = null; break;
     case 'reveal': ui.revealed = true; break;
     case 'grade': grade(id, el.dataset.grade); break;
+    case 'pushon': pushOn(); return;
+    case 'pushoff': pushOff(); return;
+    case 'pushtest': pushTest(); return;
     case 'export': exportProgress(); return;
     case 'import': { const f = document.getElementById('importfile'); if (f) f.click(); return; }
     case 'skipday': state.settings.dayOffset = (state.settings.dayOffset || 0) + 1; ui.focusId = null; save(); break;
@@ -398,7 +502,7 @@ fetch('words.json', { cache: 'no-cache' })
   });
 
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').then(refreshPush).catch(() => {}));
 }
 
 window.__mufradat = { state: () => state, ui, today, grade, learn, dueList, streak, nextBox, INTERVALS }; // for testing

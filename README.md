@@ -18,6 +18,10 @@ Open http://localhost:8000. Opening index.html by double-clicking will not work,
 
 Each device keeps its own progress. Use Learned > Settings and backup > Export progress to save a copy.
 
+## Daily reminder
+
+The app can send a notification every day at 8:30 AM. It needs a small free Cloudflare Worker, which is in the push-worker folder with setup steps in push-worker/README.md. Once it is set up, open the app from the Home Screen and go to Learned > Daily reminder.
+
 ## Test mode
 
 Test mode is on by default. It shows every word (all are still drafts) and adds two buttons on the Learned tab: "Skip ahead one day" (to see the revisit passage and reviews without waiting) and "Teach another word now" on the Today tab. Turn it off in Settings and backup once you have reviewed your words, and only words with `"verified": true` will be shown.
