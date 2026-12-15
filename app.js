@@ -5,7 +5,7 @@ const KEY = 'mufradat.v1';
 const INTERVALS = { 1: 2, 2: 5, 3: 10, 4: 21, 5: 45 }; // days until next review, by box
 const DAILY_REVIEW_CAP = 20;
 // Address of the Cloudflare Worker in push-worker/ (no trailing slash). Empty = reminders not set up yet.
-const PUSH_SERVER = '';
+const PUSH_SERVER = 'https://mufradat-push.s2ibnzahar.workers.dev';
 
 let WORDS = [];
 let META = {};
