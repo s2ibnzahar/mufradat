@@ -11,7 +11,7 @@ let WORDS = [];
 let META = {};
 let state = loadState();
 const push = { status: 'unknown', busy: false, vapid: null, note: '' };
-const ui = { tab: 'today', focusId: null, revealed: false, showTr: {}, detailId: null, search: '', track: 'all', group: false, msg: '' };
+const ui = { tab: 'today', focusId: null, revealed: false, flipped: {}, showTr: {}, detailId: null, search: '', track: 'all', group: false, msg: '' };
 
 /* ---------- storage ---------- */
 function defaultSettings() { return { testMode: true, reverse: false, dayOffset: 0 }; }
@@ -142,6 +142,86 @@ function streak() {
   return n;
 }
 
+/* ---------- look and feel ---------- */
+const TRACK_LABEL = { quranic: 'Quranic', islamic: 'Islamic', msa: 'General MSA' };
+const trackOf = (w) => (TRACK_LABEL[w.track] ? w.track : 'msa');
+const chip = (w) => '<span class="chip track">' + TRACK_LABEL[trackOf(w)] + '</span>';
+
+function flipCard(w, key, front, back, flipped) {
+  return '<section class="flip t-' + trackOf(w) + (flipped ? ' flipped' : '') + '" data-action="flip" data-key="' + key + '">' +
+    '<div class="flip-inner"><div class="face front">' + front + '</div><div class="face back">' + back + '</div></div></section>';
+}
+
+function progressBar() {
+  const vis = visible();
+  const total = vis.length;
+  const done = vis.filter((w) => state.progress[w.id]).length;
+  const pct = total ? Math.round((done * 100) / total) : 0;
+  return '<div class="progress" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100">' +
+    '<div class="pbar"><span style="width:' + pct + '%"></span></div>' +
+    '<div class="plabel"><b>' + pct + '%</b> · ' + done + ' of ' + total + ' words</div></div>';
+}
+
+function greeting() {
+  const hr = new Date().getHours();
+  const g = hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening';
+  const n = streak();
+  return '<div class="hello"><span>' + g + '</span>' + (n ? '<span class="chip fire">🔥 ' + n + '-day streak</span>' : '') + '</div>';
+}
+
+function activity() {
+  const m = {};
+  const add = (d) => { if (d) m[d] = (m[d] || 0) + 1; };
+  Object.values(state.progress).forEach((p) => { add(p.learnedOn); add(p.revisitShownOn); (p.history || []).forEach((h) => add(h.date)); });
+  return m;
+}
+
+function calendarHtml() {
+  const m = activity();
+  const t = today();
+  const [y, mo, d] = t.split('-').map(Number);
+  const dow = (new Date(y, mo - 1, d).getDay() + 6) % 7; // Monday = 0
+  const start = addDays(t, -dow - 7 * 11);
+  let cols = '';
+  let days = 0;
+  for (let c = 0; c < 12; c++) {
+    cols += '<div class="wk">';
+    for (let r = 0; r < 7; r++) {
+      const day = addDays(start, c * 7 + r);
+      const n = m[day] || 0;
+      if (n) days++;
+      const lvl = day > t ? 'f' : n === 0 ? 0 : n === 1 ? 1 : n <= 3 ? 2 : n <= 6 ? 3 : 4;
+      cols += '<i class="l' + lvl + (day === t ? ' today' : '') + '" title="' + day + ': ' + n + '"></i>';
+    }
+    cols += '</div>';
+  }
+  return '<section class="card cal"><div class="cal-head"><h3>Last 12 weeks</h3><span>' + days + ' study day' + (days === 1 ? '' : 's') + '</span></div>' +
+    '<div class="cal-grid"><div class="wk dlab"><i>M</i><i></i><i>W</i><i></i><i>F</i><i></i><i></i></div>' + cols + '</div>' +
+    '<div class="legend">Less <i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> More</div></section>';
+}
+
+function confetti() {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const colors = ['#2e8b6a', '#f2b134', '#ef7a5f', '#3a78c2', '#a77bd8'];
+  const box = document.createElement('div');
+  box.className = 'confetti';
+  document.body.appendChild(box);
+  const h = window.innerHeight;
+  for (let i = 0; i < 80; i++) {
+    const s = document.createElement('span');
+    s.style.background = colors[i % colors.length];
+    s.style.left = Math.random() * 100 + 'vw';
+    if (i % 3 === 0) s.style.borderRadius = '50%';
+    box.appendChild(s);
+    const dx = (Math.random() - 0.5) * 200;
+    s.animate([
+      { transform: 'translate(0,-20px) rotate(0deg)', opacity: 1 },
+      { transform: 'translate(' + dx + 'px,' + h * 0.95 + 'px) rotate(' + Math.random() * 720 + 'deg)', opacity: 0 },
+    ], { duration: 1300 + Math.random() * 900, delay: Math.random() * 250, easing: 'cubic-bezier(.2,.6,.4,1)', fill: 'forwards' });
+  }
+  setTimeout(() => box.remove(), 2800);
+}
+
 /* ---------- views ---------- */
 function passageHtml(w, ps, title) {
   const key = w.id + ':' + ps.use;
@@ -158,7 +238,7 @@ function passageHtml(w, ps, title) {
 function wordCard(w, opts) {
   opts = opts || {};
   const p = state.progress[w.id];
-  let h = '<section class="card word">' +
+  let h = '<section class="card word t-' + trackOf(w) + '">' + '<div class="chip-row">' + chip(w) + '</div>' +
     '<div class="ar big" lang="ar" dir="rtl">' + esc(w.arabic) + '</div>' +
     '<div class="translit">' + esc(w.transliteration) + '</div>' +
     '<div class="meta">' + esc(w.pos) + ' · root <span class="ar inline" lang="ar" dir="rtl">' + esc(w.root) + '</span>' +
@@ -166,6 +246,11 @@ function wordCard(w, opts) {
     '<div class="meaning">' + esc(w.meaning_en) + '</div>';
   if (!w.verified) h += '<div class="src" style="text-align:center;margin-top:6px">Draft: meaning not yet reviewed</div>';
   if (opts.detail && p) h += '<div class="src" style="text-align:center;margin-top:6px">Learned on ' + esc(p.learnedOn) + ' · box ' + p.box + ' · next review ' + esc(p.nextReview) + '</div>';
+  return h + detailsHtml(w) + '</section>';
+}
+
+function detailsHtml(w) {
+  let h = '';
   if (w.definition_ar) h += '<div class="sec"><h3>Definition</h3><div class="ar verse" lang="ar" dir="rtl">' + esc(w.definition_ar) + '</div></div>';
   (w.examples || []).forEach((e, i) => {
     const key = w.id + ':ex' + i;
@@ -176,7 +261,22 @@ function wordCard(w, opts) {
   });
   const intro = (w.passages || []).find((x) => x.use === 'intro');
   if (intro) h += passageHtml(w, intro, 'In context');
-  return h + '</section>';
+  return h;
+}
+
+function todayFlip(w) {
+  const front = '<div class="chip-row">' + chip(w) + '</div>' +
+    '<div class="ar big" lang="ar" dir="rtl">' + esc(w.arabic) + '</div>' +
+    '<div class="translit">' + esc(w.transliteration) + '</div>' +
+    '<div class="hint">Tap to see the meaning</div>';
+  const back = '<div class="chip-row">' + chip(w) + '</div>' +
+    '<div class="ar mid" lang="ar" dir="rtl">' + esc(w.arabic) + '</div>' +
+    '<div class="meaning big">' + esc(w.meaning_en) + '</div>' +
+    '<div class="meta">' + esc(w.pos) + ' · root <span class="ar inline" lang="ar" dir="rtl">' + esc(w.root) + '</span>' +
+    (w.forms && w.forms.plural ? ' · plural <span class="ar inline" lang="ar" dir="rtl">' + esc(w.forms.plural) + '</span>' : '') + '</div>' +
+    (w.verified ? '' : '<div class="src center">Draft: meaning not yet reviewed</div>') +
+    '<div class="hint">Tap to flip back</div>';
+  return flipCard(w, w.id, front, back, !!ui.flipped[w.id]);
 }
 
 function revisitCard() {
@@ -193,18 +293,21 @@ function revisitCard() {
 
 function renderToday() {
   const w = todayWord();
-  let h = '';
+  let h = progressBar() + greeting();
   if (!w) {
-    h += '<section class="card"><h2>All caught up</h2><p class="empty">You have learned every word in the list. Add more words to words.json.</p></section>';
+    h += '<section class="card celebrate"><div class="emoji">🏆</div><h2>You finished the list!</h2><p>Every word is learned. Ask for a new batch of words to keep going.</p></section>';
   } else {
     const p = state.progress[w.id];
-    h += wordCard(w);
+    h += '<div class="label">' + (p ? 'Today\'s word' : 'Your word for today') + '</div>' + todayFlip(w);
     if (!p) {
-      h += '<button class="btn primary big" data-action="learn" data-id="' + w.id + '">I\'ve learned this</button>';
+      h += '<button class="btn primary big" data-action="learn" data-id="' + w.id + '">I\'ve learned this ✨</button>';
     } else {
-      h += '<p class="done">Learned ✓ Come back tomorrow for a new word.</p>';
-      if (state.settings.testMode) h += '<button class="btn" data-action="another">Teach another word now (test)</button>';
+      const n = Object.keys(state.progress).filter(byId).length;
+      h += '<section class="card celebrate"><div class="emoji">🎉</div><h2>Masha\'Allah!</h2><p>That\'s word number ' + n + '. Come back tomorrow for a new one.</p>' +
+        (state.settings.testMode ? '<button class="btn" data-action="another">Teach another word now (test)</button>' : '') + '</section>';
     }
+    const det = detailsHtml(w);
+    if (det) h += '<section class="card details t-' + trackOf(w) + '"><h2>See it in use</h2>' + det + '</section>';
   }
   return h + revisitCard();
 }
@@ -213,9 +316,10 @@ function renderLearned() {
   const learned = Object.keys(state.progress).filter(byId).length;
   const s = state.settings;
   let h = '<div class="stats">' +
-    '<div class="stat"><b>' + learned + '</b><span>learned</span></div>' +
-    '<div class="stat"><b>' + streak() + '</b><span>day streak</span></div>' +
-    '<div class="stat"><b>' + dueList().length + '</b><span>due</span></div></div>' +
+    '<div class="stat"><em>📚</em><b>' + learned + '</b><span>learned</span></div>' +
+    '<div class="stat"><em>🔥</em><b>' + streak() + '</b><span>day streak</span></div>' +
+    '<div class="stat"><em>🔁</em><b>' + dueList().length + '</b><span>due</span></div></div>' +
+    calendarHtml() +
     '<div class="controls"><input type="search" id="search" placeholder="Search word, meaning or root" value="' + esc(ui.search) + '" aria-label="Search">' +
     '<select id="track" aria-label="Track"><option value="all">All tracks</option>' +
     ['quranic', 'islamic', 'msa'].map((t) => '<option value="' + t + '"' + (ui.track === t ? ' selected' : '') + '>' + ({ quranic: 'Quranic', islamic: 'Islamic', msa: 'General MSA' }[t]) + '</option>').join('') +
@@ -343,7 +447,7 @@ function learnedListHtml() {
   if (ui.track !== 'all') items = items.filter(({ w }) => w.track === ui.track);
   if (!items.length) return '<p class="empty">' + (Object.keys(state.progress).length ? 'No words match.' : 'No words learned yet. Learn today\'s word on the Today tab.') + '</p>';
   items.sort((a, b) => (a.p.learnedOn === b.p.learnedOn ? b.w.order - a.w.order : a.p.learnedOn < b.p.learnedOn ? 1 : -1));
-  const row = ({ w }) => '<button class="row" data-action="open" data-id="' + w.id + '"><span class="ar" lang="ar" dir="rtl">' + esc(w.arabic) + '</span>' +
+  const row = ({ w }) => '<button class="row t-' + trackOf(w) + '" data-action="open" data-id="' + w.id + '"><span class="ar" lang="ar" dir="rtl">' + esc(w.arabic) + '</span>' +
     '<span class="info"><b>' + esc(w.transliteration) + '</b><span>' + esc(w.meaning_en) + '</span></span></button>';
   if (!ui.group) return items.map(row).join('');
   const groups = {};
@@ -362,32 +466,31 @@ function renderReview() {
   if (!due.length) {
     const t = today();
     const upcoming = Object.values(state.progress).map((p) => p.nextReview).filter((d) => d > t).sort()[0];
-    return h + '<section class="card"><h2>Nothing due</h2><p class="empty">' + (upcoming ? 'Your next review is on ' + esc(upcoming) + '.' : 'Learn a word on the Today tab and it will appear here.') + '</p></section>';
+    return h + '<section class="card celebrate"><div class="emoji">✨</div><h2>All clear</h2><p>' + (upcoming ? 'Nothing to review right now. Your next review is on ' + esc(upcoming) + '.' : 'Learn a word on the Today tab and it will show up here for review.') + '</p></section>';
   }
-  if (!left) return h + '<section class="card"><h2>Done for today</h2><p class="empty">You reached the daily limit of ' + DAILY_REVIEW_CAP + ' reviews. ' + due.length + ' more are waiting for tomorrow.</p></section>';
+  if (!left) return h + '<section class="card celebrate"><div class="emoji">💪</div><h2>Great work today</h2><p>You reached the daily limit of ' + DAILY_REVIEW_CAP + ' reviews. ' + due.length + ' more are waiting for tomorrow.</p></section>';
   const w = due[0];
   const p = state.progress[w.id];
-  const front = s.reverse ? '<div class="meaning big">' + esc(w.meaning_en) + '</div>' : '<div class="ar big" lang="ar" dir="rtl">' + esc(w.arabic) + '</div>';
-  h += '<section class="card">' + front;
-  if (!ui.revealed) {
-    h += '<button class="btn primary big" data-action="reveal">Show answer</button></section>';
-    return h;
-  }
-  h += '<div class="sec">' + (s.reverse ? '<div class="ar big" lang="ar" dir="rtl">' + esc(w.arabic) + '</div><div class="translit">' + esc(w.transliteration) + '</div>'
-    : '<div class="translit">' + esc(w.transliteration) + '</div><div class="meaning">' + esc(w.meaning_en) + '</div>') +
+  const front = '<div class="chip-row">' + chip(w) + '<span class="chip">' + due.length + ' to go</span></div>' +
+    (s.reverse ? '<div class="meaning big">' + esc(w.meaning_en) + '</div>' : '<div class="ar big" lang="ar" dir="rtl">' + esc(w.arabic) + '</div>') +
+    '<div class="hint">' + (s.reverse ? 'Recall the Arabic, then tap' : 'Recall the meaning, then tap') + '</div>';
+  let back = '<div class="chip-row">' + chip(w) + '</div>' +
+    (s.reverse ? '<div class="ar mid" lang="ar" dir="rtl">' + esc(w.arabic) + '</div><div class="translit">' + esc(w.transliteration) + '</div><div class="meaning">' + esc(w.meaning_en) + '</div>'
+      : '<div class="ar mid" lang="ar" dir="rtl">' + esc(w.arabic) + '</div><div class="translit">' + esc(w.transliteration) + '</div><div class="meaning big">' + esc(w.meaning_en) + '</div>') +
     '<div class="meta">root <span class="ar inline" lang="ar" dir="rtl">' + esc(w.root) + '</span></div>';
   const ex = (w.examples || [])[0];
-  if (ex) h += '<div class="ar verse" lang="ar" dir="rtl">' + hl(ex.text, ex.mark) + '</div><div class="src">' + (ex.ref ? esc(ex.ref) : '') + '</div>';
-  h += '</div><div class="grades">' +
+  if (ex) back += '<div class="ex"><div class="ar verse" lang="ar" dir="rtl">' + hl(ex.text, ex.mark) + '</div><div class="src">' + (ex.ref ? esc(ex.ref) : '') + '</div></div>';
+  back += '<div class="grades">' +
     ['again', 'hard', 'good', 'easy'].map((g) => '<button class="btn ' + g + '" data-action="grade" data-id="' + w.id + '" data-grade="' + g + '">' + g[0].toUpperCase() + g.slice(1) +
-      '<small>' + INTERVALS[nextBox(p.box || 1, g)] + ' days</small></button>').join('') + '</div></section>';
+      '<small>' + INTERVALS[nextBox(p.box || 1, g)] + ' days</small></button>').join('') + '</div>';
+  h += flipCard(w, 'rev:' + w.id, front, back, ui.revealed);
   return h;
 }
 
 function renderTabs() {
   const n = dueList().length;
-  const tab = (id, label, badge) => '<button class="tab' + (ui.tab === id ? ' on' : '') + '" data-action="tab" data-tab="' + id + '">' + label + (badge ? '<span class="badge">' + badge + '</span>' : '') + '</button>';
-  return tab('today', 'Today') + tab('learned', 'Learned') + tab('review', 'Review', n);
+  const tab = (id, icon, label, badge) => '<button class="tab' + (ui.tab === id ? ' on' : '') + '" data-action="tab" data-tab="' + id + '"><span class="ico">' + icon + '</span>' + label + (badge ? '<span class="badge">' + badge + '</span>' : '') + '</button>';
+  return tab('today', '☀️', 'Today') + tab('learned', '📚', 'Learned') + tab('review', '🔁', 'Review', n);
 }
 
 function render() {
@@ -450,7 +553,13 @@ document.addEventListener('click', (e) => {
   const id = el.dataset.id;
   switch (a) {
     case 'tab': ui.tab = el.dataset.tab; ui.revealed = false; ui.msg = ''; window.scrollTo(0, 0); break;
-    case 'learn': learn(id); break;
+    case 'learn': learn(id); render(); confetti(); return;
+    case 'flip': {
+      const k = el.dataset.key;
+      if (k.startsWith('rev:')) ui.revealed = !ui.revealed; else ui.flipped[k] = !ui.flipped[k];
+      el.classList.toggle('flipped');
+      return;
+    }
     case 'another': {
       const next = visible().find((w) => !state.progress[w.id]);
       ui.focusId = next ? next.id : null;

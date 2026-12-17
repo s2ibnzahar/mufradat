@@ -1,5 +1,5 @@
 // Network first, fall back to the cache, so the app works offline and still picks up new words.json.
-const CACHE = 'mufradat-v3';
+const CACHE = 'mufradat-v4';
 const SHELL = [
   './', 'index.html', 'app.js', 'style.css', 'words.json', 'manifest.webmanifest',
   'fonts/amiri-arabic-400-normal.woff2', 'fonts/amiri-arabic-700-normal.woff2',
