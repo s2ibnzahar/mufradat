@@ -11,6 +11,8 @@ let WORDS = [];
 let META = {};
 let state = loadState();
 const push = { status: 'unknown', busy: false, vapid: null, note: '' };
+const SYNC_KEY_STORE = 'mufradat.syncKey';
+const sync = { key: loadSyncKey(), timer: null, last: null, error: '', showKey: false, note: '' };
 const ui = { tab: 'today', focusId: null, revealed: false, flipped: {}, showTr: {}, detailId: null, search: '', track: 'all', group: false, msg: '' };
 
 /* ---------- storage ---------- */
@@ -30,6 +32,75 @@ function loadState() {
 function save() {
   try { localStorage.setItem(KEY, JSON.stringify(state)); }
   catch (e) { ui.msg = 'Could not save progress: storage is unavailable.'; }
+  scheduleSync();
+}
+
+/* ---------- backup to your Cloudflare Worker (also feeds the widget and the 8:30 notification) ---------- */
+function loadSyncKey() {
+  try {
+    let k = localStorage.getItem('mufradat.syncKey');
+    if (!k) {
+      const b = crypto.getRandomValues(new Uint8Array(24));
+      k = btoa(String.fromCharCode.apply(null, b)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      localStorage.setItem('mufradat.syncKey', k);
+    }
+    return k;
+  } catch (e) { return null; }
+}
+function scheduleSync(delay) {
+  if (!PUSH_SERVER || !sync.key) return;
+  clearTimeout(sync.timer);
+  sync.timer = setTimeout(syncNow, delay == null ? 1500 : delay);
+}
+function syncNow() {
+  return fetch(PUSH_SERVER + '/sync', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key: sync.key, state }) })
+    .then((r) => r.json().then((j) => { if (!r.ok) throw new Error(j.error || 'HTTP ' + r.status); return j; }))
+    .then((j) => { sync.last = j.updated; sync.error = ''; })
+    .catch((err) => { sync.error = String(err && err.message || err); })
+    .then(() => { if (ui.tab === 'learned' && !ui.detailId) { const el = document.getElementById('syncstatus'); if (el) el.textContent = syncStatusText(); } });
+}
+function syncStatusText() {
+  if (sync.error) return 'Not backed up: ' + sync.error + '. It will try again next time.';
+  if (!sync.last) return 'Backing up…';
+  const d = new Date(sync.last);
+  return 'Backed up at ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ' ✓';
+}
+function backupHtml() {
+  if (!PUSH_SERVER || !sync.key) return '';
+  const shown = sync.showKey ? sync.key : sync.key.slice(0, 4) + '•••••••••••••' + sync.key.slice(-4);
+  return '<section class="card backup"><h3>Backup and widget key</h3>' +
+    '<p class="sub" id="syncstatus">' + esc(syncStatusText()) + '</p>' +
+    '<div class="keybox"><code>' + esc(shown) + '</code><button class="link" data-action="showkey">' + (sync.showKey ? 'Hide' : 'Show') + '</button></div>' +
+    '<p class="sub">Keep this key in your password manager. It restores your progress on a new phone and connects the Home Screen widget.</p>' +
+    '<button class="btn" data-action="copykey">Copy key</button>' +
+    '<button class="btn" data-action="restore">Restore from backup</button>' +
+    (sync.note ? '<p class="note">' + esc(sync.note) + '</p>' : '') + '</section>';
+}
+function copyKey() {
+  const done = () => { sync.note = 'Key copied.'; render(); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(sync.key).then(done, () => { sync.showKey = true; sync.note = 'Could not copy. Select the key above and copy it.'; render(); });
+  else { sync.showKey = true; sync.note = 'Select the key above and copy it.'; render(); }
+}
+function restoreBackup() {
+  const k = (prompt('Paste your backup key') || '').trim();
+  if (!k) return;
+  sync.note = 'Looking for your backup…'; render();
+  fetch(PUSH_SERVER + '/progress?key=' + encodeURIComponent(k))
+    .then((r) => r.json().then((j) => { if (!r.ok) throw new Error(j.error || 'HTTP ' + r.status); return j; }))
+    .then((rec) => {
+      const n = Object.keys(rec.state.progress || {}).length;
+      if (!confirm('Replace the progress on this device with the backup from ' + new Date(rec.updated).toLocaleString() + ' (' + n + (n === 1 ? ' word' : ' words') + ' learned)?')) { sync.note = ''; return; }
+      state.progress = rec.state.progress || {};
+      state.settings = Object.assign(defaultSettings(), rec.state.settings || {});
+      sync.key = k;
+      try { localStorage.setItem(SYNC_KEY_STORE, k); } catch (e) { /* ignore */ }
+      ui.focusId = null;
+      save();
+      refreshPush();
+      sync.note = 'Restored ' + n + (n === 1 ? ' word' : ' words') + '. Welcome back!';
+    })
+    .catch((err) => { sync.note = 'Could not restore: ' + (err && err.message || err); })
+    .then(() => render());
 }
 
 /* ---------- dates ---------- */
@@ -326,6 +397,7 @@ function renderLearned() {
     '</select><label class="chk"><input type="checkbox" id="group"' + (ui.group ? ' checked' : '') + '> Group by root</label></div>' +
     '<div id="learned-list">' + learnedListHtml() + '</div>' +
     reminderHtml() +
+    backupHtml() +
     '<details class="settings"><summary>Settings and backup</summary>' +
     '<button class="btn" data-action="export">Export progress</button>' +
     '<button class="btn" data-action="import">Import progress</button>' +
@@ -387,7 +459,7 @@ function refreshPush() {
     .then((sub) => {
       const was = push.status;
       push.status = sub ? 'on' : 'off';
-      if (sub) postPush('/subscribe', { subscription: sub.toJSON() }).catch(() => {}); // keep the server's copy fresh
+      if (sub) postPush('/subscribe', { subscription: sub.toJSON(), key: sync.key }).catch(() => {}); // keep the server's copy fresh
       if (was !== push.status && ui.tab === 'learned') render();
     })
     .catch(() => {});
@@ -405,7 +477,7 @@ function pushOn() {
       return Promise.all([navigator.serviceWorker.ready, key]);
     })
     .then(([reg, key]) => reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToBytes(key) }))
-    .then((sub) => postPush('/subscribe', { subscription: sub.toJSON() }))
+    .then((sub) => postPush('/subscribe', { subscription: sub.toJSON(), key: sync.key }))
     .then(() => { push.status = 'on'; push.note = 'Reminder is on. Tap "Send a test notification" to check it works.'; })
     .catch((err) => { push.note = 'Could not turn on the reminder: ' + (err && err.message || err); })
     .then(() => { push.busy = false; render(); });
@@ -572,6 +644,9 @@ document.addEventListener('click', (e) => {
     case 'reveal': ui.revealed = true; break;
     case 'grade': grade(id, el.dataset.grade); break;
     case 'pushon': pushOn(); return;
+    case 'showkey': sync.showKey = !sync.showKey; break;
+    case 'copykey': copyKey(); return;
+    case 'restore': restoreBackup(); return;
     case 'pushoff': pushOff(); return;
     case 'pushtest': pushTest(); return;
     case 'export': exportProgress(); return;
@@ -605,7 +680,7 @@ document.addEventListener('change', (e) => {
 /* ---------- boot ---------- */
 fetch('words.json', { cache: 'no-cache' })
   .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-  .then((data) => { WORDS = data.words || []; META = data.meta || {}; render(); })
+  .then((data) => { WORDS = data.words || []; META = data.meta || {}; render(); scheduleSync(0); })
   .catch(() => {
     document.getElementById('view').innerHTML = '<div class="msg">Could not load words.json. Open the app from a web address (not by double-clicking the file) and check your connection.</div>';
   });

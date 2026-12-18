@@ -22,6 +22,12 @@ Each device keeps its own progress. Use Learned > Settings and backup > Export p
 
 The app can send a notification every day at 8:30 AM. It needs a small free Cloudflare Worker, which is in the push-worker folder with setup steps in push-worker/README.md. Once it is set up, open the app from the Home Screen and go to Learned > Daily reminder.
 
+## Backup and Home Screen widget
+
+The app backs up your progress to the Cloudflare Worker automatically, under a private key shown in Learned > Backup and widget key. Keep that key in a password manager: "Restore from backup" on a new phone uses it, and so does the widget.
+
+The widget is a script for the free Scriptable app: widget/mufradat-widget.js. Paste your key at the top, then add a medium Scriptable widget to the Home Screen and choose the script.
+
 ## Test mode
 
 Test mode is on by default. It shows every word (all are still drafts) and adds two buttons on the Learned tab: "Skip ahead one day" (to see the revisit passage and reviews without waiting) and "Teach another word now" on the Today tab. Turn it off in Settings and backup once you have reviewed your words, and only words with `"verified": true` will be shown.
