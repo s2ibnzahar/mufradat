@@ -332,6 +332,18 @@ function detailsHtml(w) {
   });
   const intro = (w.passages || []).find((x) => x.use === 'intro');
   if (intro) h += passageHtml(w, intro, 'In context');
+  if (w.root_family && w.root_family.length) {
+    h += '<div class="sec"><h3>Root family · <span class="ar inline" lang="ar" dir="rtl">' + esc(w.root) + '</span></h3><ul class="family">' +
+      w.root_family.slice(0, 5).map((f) => {
+        const known = f.id && state.progress[f.id];
+        return '<li' + (known ? ' data-action="open" data-id="' + esc(f.id) + '" class="known"' : '') + '>' +
+          '<span class="ar" lang="ar" dir="rtl">' + esc(f.arabic) + '</span>' +
+          '<span class="fam-text"><span><b>' + esc(f.transliteration) + '</b> · ' + esc(f.gloss) + '</span><small>' + esc(f.form) + ' · Quran ' + esc(f.ref) + '</small></span></li>';
+      }).join('') + '</ul></div>';
+  }
+  if (w.also_in && w.also_in.length) {
+    h += '<div class="sec"><h3>Also in the Quran</h3><p class="also">' + w.also_in.map((r) => '<span class="chip">' + esc(r) + '</span>').join(' ') + '</p></div>';
+  }
   return h;
 }
 

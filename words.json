@@ -1,741 +1,817 @@
 {
- "meta": {
-  "title": "Mufradat sample words",
-  "note": "Sample set of 10 Quranic words. Meanings are drafts from general knowledge and must be reviewed; Arabic definitions and audio are not added yet.",
-  "quran_text": "The Noble Qur'an Encyclopedia (quranenc.com) via the quran-json package (CC BY-SA 4.0). English translation as provided by that package."
- },
- "words": [
-  {
-   "id": "w0001",
-   "order": 1,
-   "arabic": "بَرْزَخٌ",
-   "transliteration": "barzakh",
-   "root": "ب-ر-ز-خ",
-   "pos": "noun",
-   "forms": {
-    "plural": "بَرَازِخُ"
-   },
-   "track": "quranic",
-   "meaning_en": "barrier; the interval between death and resurrection",
-   "definition_ar": null,
-   "audio": null,
-   "examples": [
-    {
-     "kind": "authentic",
-     "text": "بَيۡنَهُمَا بَرۡزَخٞ لَّا يَبۡغِيَانِ",
-     "translation": "Between them is a barrier [so] neither of them transgresses",
-     "ref": "Quran 55:20",
-     "mark": "بَرۡزَخٞ"
-    }
-   ],
-   "passages": [
-    {
-     "use": "intro",
-     "ref": "Quran 55:19–21",
-     "surah": "Ar-Rahman",
-     "focus": 20,
-     "mark": "بَرۡزَخٞ",
-     "items": [
-      {
-       "n": 19,
-       "text": "مَرَجَ ٱلۡبَحۡرَيۡنِ يَلۡتَقِيَانِ",
-       "translation": "He released the two seas, meeting [side by side]"
-      },
-      {
-       "n": 20,
-       "text": "بَيۡنَهُمَا بَرۡزَخٞ لَّا يَبۡغِيَانِ",
-       "translation": "Between them is a barrier [so] neither of them transgresses"
-      },
-      {
-       "n": 21,
-       "text": "فَبِأَيِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
-       "translation": "So which of the favors of your Lord would you deny"
-      }
-     ]
-    },
-    {
-     "use": "revisit",
-     "ref": "Quran 23:99–101",
-     "surah": "Al-Mu'minun",
-     "focus": 100,
-     "mark": "بَرۡزَخٌ",
-     "items": [
-      {
-       "n": 99,
-       "text": "حَتَّىٰٓ إِذَا جَآءَ أَحَدَهُمُ ٱلۡمَوۡتُ قَالَ رَبِّ ٱرۡجِعُونِ",
-       "translation": "[For such is the state of the disbelievers], until, when death comes to one of them, he says, \"My Lord, send me back"
-      },
-      {
-       "n": 100,
-       "text": "لَعَلِّيٓ أَعۡمَلُ صَٰلِحٗا فِيمَا تَرَكۡتُۚ كَلَّآۚ إِنَّهَا كَلِمَةٌ هُوَ قَآئِلُهَاۖ وَمِن وَرَآئِهِم بَرۡزَخٌ إِلَىٰ يَوۡمِ يُبۡعَثُونَ",
-       "translation": "That I might do righteousness in that which I left behind.\" No! It is only a word he is saying; and behind them is a barrier until the Day they are resurrected"
-      },
-      {
-       "n": 101,
-       "text": "فَإِذَا نُفِخَ فِي ٱلصُّورِ فَلَآ أَنسَابَ بَيۡنَهُمۡ يَوۡمَئِذٖ وَلَا يَتَسَآءَلُونَ",
-       "translation": "So when the Horn is blown, no relationship will there be among them that Day, nor will they ask about one another"
-      }
-     ]
-    }
-   ],
-   "verified": false
+  "meta": {
+    "title": "Mufradat sample words",
+    "note": "Sample set of 10 Quranic words. Meanings are drafts from general knowledge and must be reviewed; Arabic definitions and audio are not added yet.",
+    "quran_text": "The Noble Qur'an Encyclopedia (quranenc.com) via the quran-json package (CC BY-SA 4.0). English translation as provided by that package.",
+    "root_family_source": "Root families and other occurrences: quran.ai Quran morphology and concordance data (reviewed 2026-12-19)."
   },
-  {
-   "id": "w0002",
-   "order": 2,
-   "arabic": "سَرَابٌ",
-   "transliteration": "sarāb",
-   "root": "س-ر-ب",
-   "pos": "noun",
-   "forms": {},
-   "track": "quranic",
-   "meaning_en": "mirage",
-   "definition_ar": null,
-   "audio": null,
-   "examples": [
+  "words": [
     {
-     "kind": "authentic",
-     "text": "وَٱلَّذِينَ كَفَرُوٓاْ أَعۡمَٰلُهُمۡ كَسَرَابِۭ بِقِيعَةٖ يَحۡسَبُهُ ٱلظَّمۡـَٔانُ مَآءً حَتَّىٰٓ إِذَا جَآءَهُۥ لَمۡ يَجِدۡهُ شَيۡـٔٗا وَوَجَدَ ٱللَّهَ عِندَهُۥ فَوَفَّىٰهُ حِسَابَهُۥۗ وَٱللَّهُ سَرِيعُ ٱلۡحِسَابِ",
-     "translation": "But those who disbelieved - their deeds are like a mirage in a lowland which a thirsty one thinks is water until, when he comes to it, he finds it is nothing but finds Allah before Him, and He will pay him in full his due; and Allah is swift in account",
-     "ref": "Quran 24:39",
-     "mark": "كَسَرَابِ"
-    }
-   ],
-   "passages": [
-    {
-     "use": "intro",
-     "ref": "Quran 24:38–40",
-     "surah": "An-Nur",
-     "focus": 39,
-     "mark": "كَسَرَابِ",
-     "items": [
-      {
-       "n": 38,
-       "text": "لِيَجۡزِيَهُمُ ٱللَّهُ أَحۡسَنَ مَا عَمِلُواْ وَيَزِيدَهُم مِّن فَضۡلِهِۦۗ وَٱللَّهُ يَرۡزُقُ مَن يَشَآءُ بِغَيۡرِ حِسَابٖ",
-       "translation": "That Allah may reward them [according to] the best of what they did and increase them from His bounty. And Allah gives provision to whom He wills without account"
+      "id": "w0001",
+      "order": 1,
+      "arabic": "بَرْزَخٌ",
+      "transliteration": "barzakh",
+      "root": "ب-ر-ز-خ",
+      "pos": "noun",
+      "forms": {
+        "plural": "بَرَازِخُ"
       },
-      {
-       "n": 39,
-       "text": "وَٱلَّذِينَ كَفَرُوٓاْ أَعۡمَٰلُهُمۡ كَسَرَابِۭ بِقِيعَةٖ يَحۡسَبُهُ ٱلظَّمۡـَٔانُ مَآءً حَتَّىٰٓ إِذَا جَآءَهُۥ لَمۡ يَجِدۡهُ شَيۡـٔٗا وَوَجَدَ ٱللَّهَ عِندَهُۥ فَوَفَّىٰهُ حِسَابَهُۥۗ وَٱللَّهُ سَرِيعُ ٱلۡحِسَابِ",
-       "translation": "But those who disbelieved - their deeds are like a mirage in a lowland which a thirsty one thinks is water until, when he comes to it, he finds it is nothing but finds Allah before Him, and He will pay him in full his due; and Allah is swift in account"
-      },
-      {
-       "n": 40,
-       "text": "أَوۡ كَظُلُمَٰتٖ فِي بَحۡرٖ لُّجِّيّٖ يَغۡشَىٰهُ مَوۡجٞ مِّن فَوۡقِهِۦ مَوۡجٞ مِّن فَوۡقِهِۦ سَحَابٞۚ ظُلُمَٰتُۢ بَعۡضُهَا فَوۡقَ بَعۡضٍ إِذَآ أَخۡرَجَ يَدَهُۥ لَمۡ يَكَدۡ يَرَىٰهَاۗ وَمَن لَّمۡ يَجۡعَلِ ٱللَّهُ لَهُۥ نُورٗا فَمَا لَهُۥ مِن نُّورٍ",
-       "translation": "Or [they are] like darknesses within an unfathomable sea which is covered by waves, upon which are waves, over which are clouds - darknesses, some of them upon others. When one puts out his hand [therein], he can hardly see it. And he to whom Allah has not granted light - for him there is no light"
-      }
-     ]
+      "track": "quranic",
+      "meaning_en": "barrier; the interval between death and resurrection",
+      "definition_ar": null,
+      "audio": null,
+      "examples": [
+        {
+          "kind": "authentic",
+          "text": "بَيۡنَهُمَا بَرۡزَخٞ لَّا يَبۡغِيَانِ",
+          "translation": "Between them is a barrier [so] neither of them transgresses",
+          "ref": "Quran 55:20",
+          "mark": "بَرۡزَخٞ"
+        }
+      ],
+      "passages": [
+        {
+          "use": "intro",
+          "ref": "Quran 55:19–21",
+          "surah": "Ar-Rahman",
+          "focus": 20,
+          "mark": "بَرۡزَخٞ",
+          "items": [
+            {
+              "n": 19,
+              "text": "مَرَجَ ٱلۡبَحۡرَيۡنِ يَلۡتَقِيَانِ",
+              "translation": "He released the two seas, meeting [side by side]"
+            },
+            {
+              "n": 20,
+              "text": "بَيۡنَهُمَا بَرۡزَخٞ لَّا يَبۡغِيَانِ",
+              "translation": "Between them is a barrier [so] neither of them transgresses"
+            },
+            {
+              "n": 21,
+              "text": "فَبِأَيِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
+              "translation": "So which of the favors of your Lord would you deny"
+            }
+          ]
+        },
+        {
+          "use": "revisit",
+          "ref": "Quran 23:99–101",
+          "surah": "Al-Mu'minun",
+          "focus": 100,
+          "mark": "بَرۡزَخٌ",
+          "items": [
+            {
+              "n": 99,
+              "text": "حَتَّىٰٓ إِذَا جَآءَ أَحَدَهُمُ ٱلۡمَوۡتُ قَالَ رَبِّ ٱرۡجِعُونِ",
+              "translation": "[For such is the state of the disbelievers], until, when death comes to one of them, he says, \"My Lord, send me back"
+            },
+            {
+              "n": 100,
+              "text": "لَعَلِّيٓ أَعۡمَلُ صَٰلِحٗا فِيمَا تَرَكۡتُۚ كَلَّآۚ إِنَّهَا كَلِمَةٌ هُوَ قَآئِلُهَاۖ وَمِن وَرَآئِهِم بَرۡزَخٌ إِلَىٰ يَوۡمِ يُبۡعَثُونَ",
+              "translation": "That I might do righteousness in that which I left behind.\" No! It is only a word he is saying; and behind them is a barrier until the Day they are resurrected"
+            },
+            {
+              "n": 101,
+              "text": "فَإِذَا نُفِخَ فِي ٱلصُّورِ فَلَآ أَنسَابَ بَيۡنَهُمۡ يَوۡمَئِذٖ وَلَا يَتَسَآءَلُونَ",
+              "translation": "So when the Horn is blown, no relationship will there be among them that Day, nor will they ask about one another"
+            }
+          ]
+        }
+      ],
+      "verified": false,
+      "also_in": [
+        "23:100",
+        "25:53"
+      ]
     },
     {
-     "use": "revisit",
-     "ref": "Quran 78:19–21",
-     "surah": "An-Naba",
-     "focus": 20,
-     "mark": "سَرَابًا",
-     "items": [
-      {
-       "n": 19,
-       "text": "وَفُتِحَتِ ٱلسَّمَآءُ فَكَانَتۡ أَبۡوَٰبٗا",
-       "translation": "And the heaven is opened and will become gateways"
-      },
-      {
-       "n": 20,
-       "text": "وَسُيِّرَتِ ٱلۡجِبَالُ فَكَانَتۡ سَرَابًا",
-       "translation": "And the mountains are removed and will be [but] a mirage"
-      },
-      {
-       "n": 21,
-       "text": "إِنَّ جَهَنَّمَ كَانَتۡ مِرۡصَادٗا",
-       "translation": "Indeed, Hell has been lying in wait"
-      }
-     ]
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "w0003",
-   "order": 3,
-   "arabic": "هَشِيمٌ",
-   "transliteration": "hashīm",
-   "root": "ه-ش-م",
-   "pos": "noun",
-   "forms": {},
-   "track": "quranic",
-   "meaning_en": "dry, crumbled vegetation",
-   "definition_ar": null,
-   "audio": null,
-   "examples": [
-    {
-     "kind": "authentic",
-     "text": "وَٱضۡرِبۡ لَهُم مَّثَلَ ٱلۡحَيَوٰةِ ٱلدُّنۡيَا كَمَآءٍ أَنزَلۡنَٰهُ مِنَ ٱلسَّمَآءِ فَٱخۡتَلَطَ بِهِۦ نَبَاتُ ٱلۡأَرۡضِ فَأَصۡبَحَ هَشِيمٗا تَذۡرُوهُ ٱلرِّيَٰحُۗ وَكَانَ ٱللَّهُ عَلَىٰ كُلِّ شَيۡءٖ مُّقۡتَدِرًا",
-     "translation": "And present to them the example of the life of this world, [its being] like rain which We send down from the sky, and the vegetation of the earth mingles with it and [then] it becomes dry remnants, scattered by the winds. And Allah is ever, over all things, Perfect in Ability",
-     "ref": "Quran 18:45",
-     "mark": "هَشِيمٗا"
-    }
-   ],
-   "passages": [
-    {
-     "use": "intro",
-     "ref": "Quran 18:44–46",
-     "surah": "Al-Kahf",
-     "focus": 45,
-     "mark": "هَشِيمٗا",
-     "items": [
-      {
-       "n": 44,
-       "text": "هُنَالِكَ ٱلۡوَلَٰيَةُ لِلَّهِ ٱلۡحَقِّۚ هُوَ خَيۡرٞ ثَوَابٗا وَخَيۡرٌ عُقۡبٗا",
-       "translation": "There the authority is [completely] for Allah, the Truth. He is best in reward and best in outcome"
-      },
-      {
-       "n": 45,
-       "text": "وَٱضۡرِبۡ لَهُم مَّثَلَ ٱلۡحَيَوٰةِ ٱلدُّنۡيَا كَمَآءٍ أَنزَلۡنَٰهُ مِنَ ٱلسَّمَآءِ فَٱخۡتَلَطَ بِهِۦ نَبَاتُ ٱلۡأَرۡضِ فَأَصۡبَحَ هَشِيمٗا تَذۡرُوهُ ٱلرِّيَٰحُۗ وَكَانَ ٱللَّهُ عَلَىٰ كُلِّ شَيۡءٖ مُّقۡتَدِرًا",
-       "translation": "And present to them the example of the life of this world, [its being] like rain which We send down from the sky, and the vegetation of the earth mingles with it and [then] it becomes dry remnants, scattered by the winds. And Allah is ever, over all things, Perfect in Ability"
-      },
-      {
-       "n": 46,
-       "text": "ٱلۡمَالُ وَٱلۡبَنُونَ زِينَةُ ٱلۡحَيَوٰةِ ٱلدُّنۡيَاۖ وَٱلۡبَٰقِيَٰتُ ٱلصَّـٰلِحَٰتُ خَيۡرٌ عِندَ رَبِّكَ ثَوَابٗا وَخَيۡرٌ أَمَلٗا",
-       "translation": "Wealth and children are [but] adornment of the worldly life. But the enduring good deeds are better to your Lord for reward and better for [one's] hope"
-      }
-     ]
+      "id": "w0002",
+      "order": 2,
+      "arabic": "سَرَابٌ",
+      "transliteration": "sarāb",
+      "root": "س-ر-ب",
+      "pos": "noun",
+      "forms": {},
+      "track": "quranic",
+      "meaning_en": "mirage",
+      "definition_ar": null,
+      "audio": null,
+      "examples": [
+        {
+          "kind": "authentic",
+          "text": "وَٱلَّذِينَ كَفَرُوٓاْ أَعۡمَٰلُهُمۡ كَسَرَابِۭ بِقِيعَةٖ يَحۡسَبُهُ ٱلظَّمۡـَٔانُ مَآءً حَتَّىٰٓ إِذَا جَآءَهُۥ لَمۡ يَجِدۡهُ شَيۡـٔٗا وَوَجَدَ ٱللَّهَ عِندَهُۥ فَوَفَّىٰهُ حِسَابَهُۥۗ وَٱللَّهُ سَرِيعُ ٱلۡحِسَابِ",
+          "translation": "But those who disbelieved - their deeds are like a mirage in a lowland which a thirsty one thinks is water until, when he comes to it, he finds it is nothing but finds Allah before Him, and He will pay him in full his due; and Allah is swift in account",
+          "ref": "Quran 24:39",
+          "mark": "كَسَرَابِ"
+        }
+      ],
+      "passages": [
+        {
+          "use": "intro",
+          "ref": "Quran 24:38–40",
+          "surah": "An-Nur",
+          "focus": 39,
+          "mark": "كَسَرَابِ",
+          "items": [
+            {
+              "n": 38,
+              "text": "لِيَجۡزِيَهُمُ ٱللَّهُ أَحۡسَنَ مَا عَمِلُواْ وَيَزِيدَهُم مِّن فَضۡلِهِۦۗ وَٱللَّهُ يَرۡزُقُ مَن يَشَآءُ بِغَيۡرِ حِسَابٖ",
+              "translation": "That Allah may reward them [according to] the best of what they did and increase them from His bounty. And Allah gives provision to whom He wills without account"
+            },
+            {
+              "n": 39,
+              "text": "وَٱلَّذِينَ كَفَرُوٓاْ أَعۡمَٰلُهُمۡ كَسَرَابِۭ بِقِيعَةٖ يَحۡسَبُهُ ٱلظَّمۡـَٔانُ مَآءً حَتَّىٰٓ إِذَا جَآءَهُۥ لَمۡ يَجِدۡهُ شَيۡـٔٗا وَوَجَدَ ٱللَّهَ عِندَهُۥ فَوَفَّىٰهُ حِسَابَهُۥۗ وَٱللَّهُ سَرِيعُ ٱلۡحِسَابِ",
+              "translation": "But those who disbelieved - their deeds are like a mirage in a lowland which a thirsty one thinks is water until, when he comes to it, he finds it is nothing but finds Allah before Him, and He will pay him in full his due; and Allah is swift in account"
+            },
+            {
+              "n": 40,
+              "text": "أَوۡ كَظُلُمَٰتٖ فِي بَحۡرٖ لُّجِّيّٖ يَغۡشَىٰهُ مَوۡجٞ مِّن فَوۡقِهِۦ مَوۡجٞ مِّن فَوۡقِهِۦ سَحَابٞۚ ظُلُمَٰتُۢ بَعۡضُهَا فَوۡقَ بَعۡضٍ إِذَآ أَخۡرَجَ يَدَهُۥ لَمۡ يَكَدۡ يَرَىٰهَاۗ وَمَن لَّمۡ يَجۡعَلِ ٱللَّهُ لَهُۥ نُورٗا فَمَا لَهُۥ مِن نُّورٍ",
+              "translation": "Or [they are] like darknesses within an unfathomable sea which is covered by waves, upon which are waves, over which are clouds - darknesses, some of them upon others. When one puts out his hand [therein], he can hardly see it. And he to whom Allah has not granted light - for him there is no light"
+            }
+          ]
+        },
+        {
+          "use": "revisit",
+          "ref": "Quran 78:19–21",
+          "surah": "An-Naba",
+          "focus": 20,
+          "mark": "سَرَابًا",
+          "items": [
+            {
+              "n": 19,
+              "text": "وَفُتِحَتِ ٱلسَّمَآءُ فَكَانَتۡ أَبۡوَٰبٗا",
+              "translation": "And the heaven is opened and will become gateways"
+            },
+            {
+              "n": 20,
+              "text": "وَسُيِّرَتِ ٱلۡجِبَالُ فَكَانَتۡ سَرَابًا",
+              "translation": "And the mountains are removed and will be [but] a mirage"
+            },
+            {
+              "n": 21,
+              "text": "إِنَّ جَهَنَّمَ كَانَتۡ مِرۡصَادٗا",
+              "translation": "Indeed, Hell has been lying in wait"
+            }
+          ]
+        }
+      ],
+      "verified": false,
+      "root_family": [
+        {
+          "arabic": "سَارِبٌ",
+          "transliteration": "sārib",
+          "gloss": "or goes freely",
+          "ref": "13:10",
+          "form": "active participle"
+        },
+        {
+          "arabic": "سَرَبٌ",
+          "transliteration": "sarab",
+          "gloss": "slipping away",
+          "ref": "18:61",
+          "form": "noun"
+        }
+      ],
+      "also_in": [
+        "78:20"
+      ]
     },
     {
-     "use": "revisit",
-     "ref": "Quran 54:30–32",
-     "surah": "Al-Qamar",
-     "focus": 31,
-     "mark": "كَهَشِيمِ",
-     "items": [
-      {
-       "n": 30,
-       "text": "فَكَيۡفَ كَانَ عَذَابِي وَنُذُرِ",
-       "translation": "And how [severe] were My punishment and warning"
-      },
-      {
-       "n": 31,
-       "text": "إِنَّآ أَرۡسَلۡنَا عَلَيۡهِمۡ صَيۡحَةٗ وَٰحِدَةٗ فَكَانُواْ كَهَشِيمِ ٱلۡمُحۡتَظِرِ",
-       "translation": "Indeed, We sent upon them one blast from the sky, and they became like the dry twig fragments of an [animal] pen"
-      },
-      {
-       "n": 32,
-       "text": "وَلَقَدۡ يَسَّرۡنَا ٱلۡقُرۡءَانَ لِلذِّكۡرِ فَهَلۡ مِن مُّدَّكِرٖ",
-       "translation": "And We have certainly made the Qur'an easy for remembrance, so is there any who will remember"
-      }
-     ]
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "w0004",
-   "order": 4,
-   "arabic": "غُثَاءٌ",
-   "transliteration": "ghuthā'",
-   "root": "غ-ث-و",
-   "pos": "noun",
-   "forms": {},
-   "track": "quranic",
-   "meaning_en": "debris and scum carried along by a flood; worthless rubbish",
-   "definition_ar": null,
-   "audio": null,
-   "examples": [
-    {
-     "kind": "authentic",
-     "text": "فَأَخَذَتۡهُمُ ٱلصَّيۡحَةُ بِٱلۡحَقِّ فَجَعَلۡنَٰهُمۡ غُثَآءٗۚ فَبُعۡدٗا لِّلۡقَوۡمِ ٱلظَّـٰلِمِينَ",
-     "translation": "So the shriek seized them in truth, and We made them as [plant] stubble. Then away with the wrongdoing people",
-     "ref": "Quran 23:41",
-     "mark": "غُثَآءٗ"
-    }
-   ],
-   "passages": [
-    {
-     "use": "intro",
-     "ref": "Quran 23:40–42",
-     "surah": "Al-Mu'minun",
-     "focus": 41,
-     "mark": "غُثَآءٗ",
-     "items": [
-      {
-       "n": 40,
-       "text": "قَالَ عَمَّا قَلِيلٖ لَّيُصۡبِحُنَّ نَٰدِمِينَ",
-       "translation": "[Allah] said, \"After a little, they will surely become regretful"
-      },
-      {
-       "n": 41,
-       "text": "فَأَخَذَتۡهُمُ ٱلصَّيۡحَةُ بِٱلۡحَقِّ فَجَعَلۡنَٰهُمۡ غُثَآءٗۚ فَبُعۡدٗا لِّلۡقَوۡمِ ٱلظَّـٰلِمِينَ",
-       "translation": "So the shriek seized them in truth, and We made them as [plant] stubble. Then away with the wrongdoing people"
-      },
-      {
-       "n": 42,
-       "text": "ثُمَّ أَنشَأۡنَا مِنۢ بَعۡدِهِمۡ قُرُونًا ءَاخَرِينَ",
-       "translation": "Then We produced after them other generations"
-      }
-     ]
+      "id": "w0003",
+      "order": 3,
+      "arabic": "هَشِيمٌ",
+      "transliteration": "hashīm",
+      "root": "ه-ش-م",
+      "pos": "noun",
+      "forms": {},
+      "track": "quranic",
+      "meaning_en": "dry, crumbled vegetation",
+      "definition_ar": null,
+      "audio": null,
+      "examples": [
+        {
+          "kind": "authentic",
+          "text": "وَٱضۡرِبۡ لَهُم مَّثَلَ ٱلۡحَيَوٰةِ ٱلدُّنۡيَا كَمَآءٍ أَنزَلۡنَٰهُ مِنَ ٱلسَّمَآءِ فَٱخۡتَلَطَ بِهِۦ نَبَاتُ ٱلۡأَرۡضِ فَأَصۡبَحَ هَشِيمٗا تَذۡرُوهُ ٱلرِّيَٰحُۗ وَكَانَ ٱللَّهُ عَلَىٰ كُلِّ شَيۡءٖ مُّقۡتَدِرًا",
+          "translation": "And present to them the example of the life of this world, [its being] like rain which We send down from the sky, and the vegetation of the earth mingles with it and [then] it becomes dry remnants, scattered by the winds. And Allah is ever, over all things, Perfect in Ability",
+          "ref": "Quran 18:45",
+          "mark": "هَشِيمٗا"
+        }
+      ],
+      "passages": [
+        {
+          "use": "intro",
+          "ref": "Quran 18:44–46",
+          "surah": "Al-Kahf",
+          "focus": 45,
+          "mark": "هَشِيمٗا",
+          "items": [
+            {
+              "n": 44,
+              "text": "هُنَالِكَ ٱلۡوَلَٰيَةُ لِلَّهِ ٱلۡحَقِّۚ هُوَ خَيۡرٞ ثَوَابٗا وَخَيۡرٌ عُقۡبٗا",
+              "translation": "There the authority is [completely] for Allah, the Truth. He is best in reward and best in outcome"
+            },
+            {
+              "n": 45,
+              "text": "وَٱضۡرِبۡ لَهُم مَّثَلَ ٱلۡحَيَوٰةِ ٱلدُّنۡيَا كَمَآءٍ أَنزَلۡنَٰهُ مِنَ ٱلسَّمَآءِ فَٱخۡتَلَطَ بِهِۦ نَبَاتُ ٱلۡأَرۡضِ فَأَصۡبَحَ هَشِيمٗا تَذۡرُوهُ ٱلرِّيَٰحُۗ وَكَانَ ٱللَّهُ عَلَىٰ كُلِّ شَيۡءٖ مُّقۡتَدِرًا",
+              "translation": "And present to them the example of the life of this world, [its being] like rain which We send down from the sky, and the vegetation of the earth mingles with it and [then] it becomes dry remnants, scattered by the winds. And Allah is ever, over all things, Perfect in Ability"
+            },
+            {
+              "n": 46,
+              "text": "ٱلۡمَالُ وَٱلۡبَنُونَ زِينَةُ ٱلۡحَيَوٰةِ ٱلدُّنۡيَاۖ وَٱلۡبَٰقِيَٰتُ ٱلصَّـٰلِحَٰتُ خَيۡرٌ عِندَ رَبِّكَ ثَوَابٗا وَخَيۡرٌ أَمَلٗا",
+              "translation": "Wealth and children are [but] adornment of the worldly life. But the enduring good deeds are better to your Lord for reward and better for [one's] hope"
+            }
+          ]
+        },
+        {
+          "use": "revisit",
+          "ref": "Quran 54:30–32",
+          "surah": "Al-Qamar",
+          "focus": 31,
+          "mark": "كَهَشِيمِ",
+          "items": [
+            {
+              "n": 30,
+              "text": "فَكَيۡفَ كَانَ عَذَابِي وَنُذُرِ",
+              "translation": "And how [severe] were My punishment and warning"
+            },
+            {
+              "n": 31,
+              "text": "إِنَّآ أَرۡسَلۡنَا عَلَيۡهِمۡ صَيۡحَةٗ وَٰحِدَةٗ فَكَانُواْ كَهَشِيمِ ٱلۡمُحۡتَظِرِ",
+              "translation": "Indeed, We sent upon them one blast from the sky, and they became like the dry twig fragments of an [animal] pen"
+            },
+            {
+              "n": 32,
+              "text": "وَلَقَدۡ يَسَّرۡنَا ٱلۡقُرۡءَانَ لِلذِّكۡرِ فَهَلۡ مِن مُّدَّكِرٖ",
+              "translation": "And We have certainly made the Qur'an easy for remembrance, so is there any who will remember"
+            }
+          ]
+        }
+      ],
+      "verified": false,
+      "also_in": [
+        "54:31"
+      ]
     },
     {
-     "use": "revisit",
-     "ref": "Quran 87:4–6",
-     "surah": "Al-A'la",
-     "focus": 5,
-     "mark": "غُثَآءً",
-     "items": [
-      {
-       "n": 4,
-       "text": "وَٱلَّذِيٓ أَخۡرَجَ ٱلۡمَرۡعَىٰ",
-       "translation": "And who brings out the pasture"
-      },
-      {
-       "n": 5,
-       "text": "فَجَعَلَهُۥ غُثَآءً أَحۡوَىٰ",
-       "translation": "And [then] makes it black stubble"
-      },
-      {
-       "n": 6,
-       "text": "سَنُقۡرِئُكَ فَلَا تَنسَىٰٓ",
-       "translation": "We will make you recite, [O Muhammad], and you will not forget"
-      }
-     ]
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "w0005",
-   "order": 5,
-   "arabic": "عِهْنٌ",
-   "transliteration": "ʿihn",
-   "root": "ع-ه-ن",
-   "pos": "noun",
-   "forms": {},
-   "track": "quranic",
-   "meaning_en": "wool, especially dyed and carded wool",
-   "definition_ar": null,
-   "audio": null,
-   "examples": [
-    {
-     "kind": "authentic",
-     "text": "وَتَكُونُ ٱلۡجِبَالُ كَٱلۡعِهۡنِ",
-     "translation": "And the mountains will be like wool",
-     "ref": "Quran 70:9",
-     "mark": "كَٱلۡعِهۡنِ"
-    }
-   ],
-   "passages": [
-    {
-     "use": "intro",
-     "ref": "Quran 70:8–10",
-     "surah": "Al-Ma'arij",
-     "focus": 9,
-     "mark": "كَٱلۡعِهۡنِ",
-     "items": [
-      {
-       "n": 8,
-       "text": "يَوۡمَ تَكُونُ ٱلسَّمَآءُ كَٱلۡمُهۡلِ",
-       "translation": "On the Day the sky will be like murky oil"
-      },
-      {
-       "n": 9,
-       "text": "وَتَكُونُ ٱلۡجِبَالُ كَٱلۡعِهۡنِ",
-       "translation": "And the mountains will be like wool"
-      },
-      {
-       "n": 10,
-       "text": "وَلَا يَسۡـَٔلُ حَمِيمٌ حَمِيمٗا",
-       "translation": "And no friend will ask [anything of] a friend"
-      }
-     ]
+      "id": "w0004",
+      "order": 4,
+      "arabic": "غُثَاءٌ",
+      "transliteration": "ghuthā'",
+      "root": "غ-ث-و",
+      "pos": "noun",
+      "forms": {},
+      "track": "quranic",
+      "meaning_en": "debris and scum carried along by a flood; worthless rubbish",
+      "definition_ar": null,
+      "audio": null,
+      "examples": [
+        {
+          "kind": "authentic",
+          "text": "فَأَخَذَتۡهُمُ ٱلصَّيۡحَةُ بِٱلۡحَقِّ فَجَعَلۡنَٰهُمۡ غُثَآءٗۚ فَبُعۡدٗا لِّلۡقَوۡمِ ٱلظَّـٰلِمِينَ",
+          "translation": "So the shriek seized them in truth, and We made them as [plant] stubble. Then away with the wrongdoing people",
+          "ref": "Quran 23:41",
+          "mark": "غُثَآءٗ"
+        }
+      ],
+      "passages": [
+        {
+          "use": "intro",
+          "ref": "Quran 23:40–42",
+          "surah": "Al-Mu'minun",
+          "focus": 41,
+          "mark": "غُثَآءٗ",
+          "items": [
+            {
+              "n": 40,
+              "text": "قَالَ عَمَّا قَلِيلٖ لَّيُصۡبِحُنَّ نَٰدِمِينَ",
+              "translation": "[Allah] said, \"After a little, they will surely become regretful"
+            },
+            {
+              "n": 41,
+              "text": "فَأَخَذَتۡهُمُ ٱلصَّيۡحَةُ بِٱلۡحَقِّ فَجَعَلۡنَٰهُمۡ غُثَآءٗۚ فَبُعۡدٗا لِّلۡقَوۡمِ ٱلظَّـٰلِمِينَ",
+              "translation": "So the shriek seized them in truth, and We made them as [plant] stubble. Then away with the wrongdoing people"
+            },
+            {
+              "n": 42,
+              "text": "ثُمَّ أَنشَأۡنَا مِنۢ بَعۡدِهِمۡ قُرُونًا ءَاخَرِينَ",
+              "translation": "Then We produced after them other generations"
+            }
+          ]
+        },
+        {
+          "use": "revisit",
+          "ref": "Quran 87:4–6",
+          "surah": "Al-A'la",
+          "focus": 5,
+          "mark": "غُثَآءً",
+          "items": [
+            {
+              "n": 4,
+              "text": "وَٱلَّذِيٓ أَخۡرَجَ ٱلۡمَرۡعَىٰ",
+              "translation": "And who brings out the pasture"
+            },
+            {
+              "n": 5,
+              "text": "فَجَعَلَهُۥ غُثَآءً أَحۡوَىٰ",
+              "translation": "And [then] makes it black stubble"
+            },
+            {
+              "n": 6,
+              "text": "سَنُقۡرِئُكَ فَلَا تَنسَىٰٓ",
+              "translation": "We will make you recite, [O Muhammad], and you will not forget"
+            }
+          ]
+        }
+      ],
+      "verified": false,
+      "also_in": [
+        "87:5"
+      ]
     },
     {
-     "use": "revisit",
-     "ref": "Quran 101:4–6",
-     "surah": "Al-Qari'ah",
-     "focus": 5,
-     "mark": "كَٱلۡعِهۡنِ",
-     "items": [
-      {
-       "n": 4,
-       "text": "يَوۡمَ يَكُونُ ٱلنَّاسُ كَٱلۡفَرَاشِ ٱلۡمَبۡثُوثِ",
-       "translation": "It is the Day when people will be like moths, dispersed"
-      },
-      {
-       "n": 5,
-       "text": "وَتَكُونُ ٱلۡجِبَالُ كَٱلۡعِهۡنِ ٱلۡمَنفُوشِ",
-       "translation": "And the mountains will be like wool, fluffed up"
-      },
-      {
-       "n": 6,
-       "text": "فَأَمَّا مَن ثَقُلَتۡ مَوَٰزِينُهُۥ",
-       "translation": "Then as for one whose scales are heavy [with good deeds]"
-      }
-     ]
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "w0006",
-   "order": 6,
-   "arabic": "زُخْرُفٌ",
-   "transliteration": "zukhruf",
-   "root": "ز-خ-ر-ف",
-   "pos": "noun",
-   "forms": {},
-   "track": "quranic",
-   "meaning_en": "gold; ornament, adornment",
-   "definition_ar": null,
-   "audio": null,
-   "examples": [
-    {
-     "kind": "authentic",
-     "text": "إِنَّمَا مَثَلُ ٱلۡحَيَوٰةِ ٱلدُّنۡيَا كَمَآءٍ أَنزَلۡنَٰهُ مِنَ ٱلسَّمَآءِ فَٱخۡتَلَطَ بِهِۦ نَبَاتُ ٱلۡأَرۡضِ مِمَّا يَأۡكُلُ ٱلنَّاسُ وَٱلۡأَنۡعَٰمُ حَتَّىٰٓ إِذَآ أَخَذَتِ ٱلۡأَرۡضُ زُخۡرُفَهَا وَٱزَّيَّنَتۡ وَظَنَّ أَهۡلُهَآ أَنَّهُمۡ قَٰدِرُونَ عَلَيۡهَآ أَتَىٰهَآ أَمۡرُنَا لَيۡلًا أَوۡ نَهَارٗا فَجَعَلۡنَٰهَا حَصِيدٗا كَأَن لَّمۡ تَغۡنَ بِٱلۡأَمۡسِۚ كَذَٰلِكَ نُفَصِّلُ ٱلۡأٓيَٰتِ لِقَوۡمٖ يَتَفَكَّرُونَ",
-     "translation": "The example of [this] worldly life is but like rain which We have sent down from the sky that the plants of the earth absorb - [those] from which men and livestock eat - until, when the earth has taken on its adornment and is beautified and its people suppose that they have capability over it, there comes to it Our command by night or by day, and We make it as a harvest, as if it had not flourished yesterday. Thus do We explain in detail the signs for a people who give thought",
-     "ref": "Quran 10:24",
-     "mark": "زُخۡرُفَهَا"
-    }
-   ],
-   "passages": [
-    {
-     "use": "intro",
-     "ref": "Quran 10:23–25",
-     "surah": "Yunus",
-     "focus": 24,
-     "mark": "زُخۡرُفَهَا",
-     "items": [
-      {
-       "n": 23,
-       "text": "فَلَمَّآ أَنجَىٰهُمۡ إِذَا هُمۡ يَبۡغُونَ فِي ٱلۡأَرۡضِ بِغَيۡرِ ٱلۡحَقِّۗ يَـٰٓأَيُّهَا ٱلنَّاسُ إِنَّمَا بَغۡيُكُمۡ عَلَىٰٓ أَنفُسِكُمۖ مَّتَٰعَ ٱلۡحَيَوٰةِ ٱلدُّنۡيَاۖ ثُمَّ إِلَيۡنَا مَرۡجِعُكُمۡ فَنُنَبِّئُكُم بِمَا كُنتُمۡ تَعۡمَلُونَ",
-       "translation": "But when He saves them, at once they commit injustice upon the earth without right. O mankind, your injustice is only against yourselves, [being merely] the enjoyment of worldly life. Then to Us is your return, and We will inform you of what you used to do"
-      },
-      {
-       "n": 24,
-       "text": "إِنَّمَا مَثَلُ ٱلۡحَيَوٰةِ ٱلدُّنۡيَا كَمَآءٍ أَنزَلۡنَٰهُ مِنَ ٱلسَّمَآءِ فَٱخۡتَلَطَ بِهِۦ نَبَاتُ ٱلۡأَرۡضِ مِمَّا يَأۡكُلُ ٱلنَّاسُ وَٱلۡأَنۡعَٰمُ حَتَّىٰٓ إِذَآ أَخَذَتِ ٱلۡأَرۡضُ زُخۡرُفَهَا وَٱزَّيَّنَتۡ وَظَنَّ أَهۡلُهَآ أَنَّهُمۡ قَٰدِرُونَ عَلَيۡهَآ أَتَىٰهَآ أَمۡرُنَا لَيۡلًا أَوۡ نَهَارٗا فَجَعَلۡنَٰهَا حَصِيدٗا كَأَن لَّمۡ تَغۡنَ بِٱلۡأَمۡسِۚ كَذَٰلِكَ نُفَصِّلُ ٱلۡأٓيَٰتِ لِقَوۡمٖ يَتَفَكَّرُونَ",
-       "translation": "The example of [this] worldly life is but like rain which We have sent down from the sky that the plants of the earth absorb - [those] from which men and livestock eat - until, when the earth has taken on its adornment and is beautified and its people suppose that they have capability over it, there comes to it Our command by night or by day, and We make it as a harvest, as if it had not flourished yesterday. Thus do We explain in detail the signs for a people who give thought"
-      },
-      {
-       "n": 25,
-       "text": "وَٱللَّهُ يَدۡعُوٓاْ إِلَىٰ دَارِ ٱلسَّلَٰمِ وَيَهۡدِي مَن يَشَآءُ إِلَىٰ صِرَٰطٖ مُّسۡتَقِيمٖ",
-       "translation": "And Allah invites to the Home of Peace and guides whom He wills to a straight path"
-      }
-     ]
+      "id": "w0005",
+      "order": 5,
+      "arabic": "عِهْنٌ",
+      "transliteration": "ʿihn",
+      "root": "ع-ه-ن",
+      "pos": "noun",
+      "forms": {},
+      "track": "quranic",
+      "meaning_en": "wool, especially dyed and carded wool",
+      "definition_ar": null,
+      "audio": null,
+      "examples": [
+        {
+          "kind": "authentic",
+          "text": "وَتَكُونُ ٱلۡجِبَالُ كَٱلۡعِهۡنِ",
+          "translation": "And the mountains will be like wool",
+          "ref": "Quran 70:9",
+          "mark": "كَٱلۡعِهۡنِ"
+        }
+      ],
+      "passages": [
+        {
+          "use": "intro",
+          "ref": "Quran 70:8–10",
+          "surah": "Al-Ma'arij",
+          "focus": 9,
+          "mark": "كَٱلۡعِهۡنِ",
+          "items": [
+            {
+              "n": 8,
+              "text": "يَوۡمَ تَكُونُ ٱلسَّمَآءُ كَٱلۡمُهۡلِ",
+              "translation": "On the Day the sky will be like murky oil"
+            },
+            {
+              "n": 9,
+              "text": "وَتَكُونُ ٱلۡجِبَالُ كَٱلۡعِهۡنِ",
+              "translation": "And the mountains will be like wool"
+            },
+            {
+              "n": 10,
+              "text": "وَلَا يَسۡـَٔلُ حَمِيمٌ حَمِيمٗا",
+              "translation": "And no friend will ask [anything of] a friend"
+            }
+          ]
+        },
+        {
+          "use": "revisit",
+          "ref": "Quran 101:4–6",
+          "surah": "Al-Qari'ah",
+          "focus": 5,
+          "mark": "كَٱلۡعِهۡنِ",
+          "items": [
+            {
+              "n": 4,
+              "text": "يَوۡمَ يَكُونُ ٱلنَّاسُ كَٱلۡفَرَاشِ ٱلۡمَبۡثُوثِ",
+              "translation": "It is the Day when people will be like moths, dispersed"
+            },
+            {
+              "n": 5,
+              "text": "وَتَكُونُ ٱلۡجِبَالُ كَٱلۡعِهۡنِ ٱلۡمَنفُوشِ",
+              "translation": "And the mountains will be like wool, fluffed up"
+            },
+            {
+              "n": 6,
+              "text": "فَأَمَّا مَن ثَقُلَتۡ مَوَٰزِينُهُۥ",
+              "translation": "Then as for one whose scales are heavy [with good deeds]"
+            }
+          ]
+        }
+      ],
+      "verified": false,
+      "also_in": [
+        "101:5"
+      ]
     },
     {
-     "use": "revisit",
-     "ref": "Quran 17:92–94",
-     "surah": "Al-Isra",
-     "focus": 93,
-     "mark": "زُخۡرُفٍ",
-     "items": [
-      {
-       "n": 92,
-       "text": "أَوۡ تُسۡقِطَ ٱلسَّمَآءَ كَمَا زَعَمۡتَ عَلَيۡنَا كِسَفًا أَوۡ تَأۡتِيَ بِٱللَّهِ وَٱلۡمَلَـٰٓئِكَةِ قَبِيلًا",
-       "translation": "Or you make the heaven fall upon us in fragments as you have claimed or you bring Allah and the angels before [us]"
-      },
-      {
-       "n": 93,
-       "text": "أَوۡ يَكُونَ لَكَ بَيۡتٞ مِّن زُخۡرُفٍ أَوۡ تَرۡقَىٰ فِي ٱلسَّمَآءِ وَلَن نُّؤۡمِنَ لِرُقِيِّكَ حَتَّىٰ تُنَزِّلَ عَلَيۡنَا كِتَٰبٗا نَّقۡرَؤُهُۥۗ قُلۡ سُبۡحَانَ رَبِّي هَلۡ كُنتُ إِلَّا بَشَرٗا رَّسُولٗا",
-       "translation": "Or you have a house of gold or you ascend into the sky. And [even then], we will not believe in your ascension until you bring down to us a book we may read.\" Say, \"Exalted is my Lord! Was I ever but a human messenger"
-      },
-      {
-       "n": 94,
-       "text": "وَمَا مَنَعَ ٱلنَّاسَ أَن يُؤۡمِنُوٓاْ إِذۡ جَآءَهُمُ ٱلۡهُدَىٰٓ إِلَّآ أَن قَالُوٓاْ أَبَعَثَ ٱللَّهُ بَشَرٗا رَّسُولٗا",
-       "translation": "And what prevented the people from believing when guidance came to them except that they said, \"Has Allah sent a human messenger"
-      }
-     ]
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "w0007",
-   "order": 7,
-   "arabic": "فَتِيلٌ",
-   "transliteration": "fatīl",
-   "root": "ف-ت-ل",
-   "pos": "noun",
-   "forms": {},
-   "track": "quranic",
-   "meaning_en": "a tiny thread; a trifle",
-   "definition_ar": null,
-   "audio": null,
-   "examples": [
-    {
-     "kind": "authentic",
-     "text": "أَلَمۡ تَرَ إِلَى ٱلَّذِينَ يُزَكُّونَ أَنفُسَهُمۚ بَلِ ٱللَّهُ يُزَكِّي مَن يَشَآءُ وَلَا يُظۡلَمُونَ فَتِيلًا",
-     "translation": "Have you not seen those who claim themselves to be pure? Rather, Allah purifies whom He wills, and injustice is not done to them, [even] as much as a thread [inside a date seed]",
-     "ref": "Quran 4:49",
-     "mark": "فَتِيلًا"
-    }
-   ],
-   "passages": [
-    {
-     "use": "intro",
-     "ref": "Quran 4:48–50",
-     "surah": "An-Nisa",
-     "focus": 49,
-     "mark": "فَتِيلًا",
-     "items": [
-      {
-       "n": 48,
-       "text": "إِنَّ ٱللَّهَ لَا يَغۡفِرُ أَن يُشۡرَكَ بِهِۦ وَيَغۡفِرُ مَا دُونَ ذَٰلِكَ لِمَن يَشَآءُۚ وَمَن يُشۡرِكۡ بِٱللَّهِ فَقَدِ ٱفۡتَرَىٰٓ إِثۡمًا عَظِيمًا",
-       "translation": "Indeed, Allah does not forgive association with Him, but He forgives what is less than that for whom He wills. And he who associates others with Allah has certainly fabricated a tremendous sin"
-      },
-      {
-       "n": 49,
-       "text": "أَلَمۡ تَرَ إِلَى ٱلَّذِينَ يُزَكُّونَ أَنفُسَهُمۚ بَلِ ٱللَّهُ يُزَكِّي مَن يَشَآءُ وَلَا يُظۡلَمُونَ فَتِيلًا",
-       "translation": "Have you not seen those who claim themselves to be pure? Rather, Allah purifies whom He wills, and injustice is not done to them, [even] as much as a thread [inside a date seed]"
-      },
-      {
-       "n": 50,
-       "text": "ٱنظُرۡ كَيۡفَ يَفۡتَرُونَ عَلَى ٱللَّهِ ٱلۡكَذِبَۖ وَكَفَىٰ بِهِۦٓ إِثۡمٗا مُّبِينًا",
-       "translation": "Look how they invent about Allah untruth, and sufficient is that as a manifest sin"
-      }
-     ]
+      "id": "w0006",
+      "order": 6,
+      "arabic": "زُخْرُفٌ",
+      "transliteration": "zukhruf",
+      "root": "ز-خ-ر-ف",
+      "pos": "noun",
+      "forms": {},
+      "track": "quranic",
+      "meaning_en": "gold; ornament, adornment",
+      "definition_ar": null,
+      "audio": null,
+      "examples": [
+        {
+          "kind": "authentic",
+          "text": "إِنَّمَا مَثَلُ ٱلۡحَيَوٰةِ ٱلدُّنۡيَا كَمَآءٍ أَنزَلۡنَٰهُ مِنَ ٱلسَّمَآءِ فَٱخۡتَلَطَ بِهِۦ نَبَاتُ ٱلۡأَرۡضِ مِمَّا يَأۡكُلُ ٱلنَّاسُ وَٱلۡأَنۡعَٰمُ حَتَّىٰٓ إِذَآ أَخَذَتِ ٱلۡأَرۡضُ زُخۡرُفَهَا وَٱزَّيَّنَتۡ وَظَنَّ أَهۡلُهَآ أَنَّهُمۡ قَٰدِرُونَ عَلَيۡهَآ أَتَىٰهَآ أَمۡرُنَا لَيۡلًا أَوۡ نَهَارٗا فَجَعَلۡنَٰهَا حَصِيدٗا كَأَن لَّمۡ تَغۡنَ بِٱلۡأَمۡسِۚ كَذَٰلِكَ نُفَصِّلُ ٱلۡأٓيَٰتِ لِقَوۡمٖ يَتَفَكَّرُونَ",
+          "translation": "The example of [this] worldly life is but like rain which We have sent down from the sky that the plants of the earth absorb - [those] from which men and livestock eat - until, when the earth has taken on its adornment and is beautified and its people suppose that they have capability over it, there comes to it Our command by night or by day, and We make it as a harvest, as if it had not flourished yesterday. Thus do We explain in detail the signs for a people who give thought",
+          "ref": "Quran 10:24",
+          "mark": "زُخۡرُفَهَا"
+        }
+      ],
+      "passages": [
+        {
+          "use": "intro",
+          "ref": "Quran 10:23–25",
+          "surah": "Yunus",
+          "focus": 24,
+          "mark": "زُخۡرُفَهَا",
+          "items": [
+            {
+              "n": 23,
+              "text": "فَلَمَّآ أَنجَىٰهُمۡ إِذَا هُمۡ يَبۡغُونَ فِي ٱلۡأَرۡضِ بِغَيۡرِ ٱلۡحَقِّۗ يَـٰٓأَيُّهَا ٱلنَّاسُ إِنَّمَا بَغۡيُكُمۡ عَلَىٰٓ أَنفُسِكُمۖ مَّتَٰعَ ٱلۡحَيَوٰةِ ٱلدُّنۡيَاۖ ثُمَّ إِلَيۡنَا مَرۡجِعُكُمۡ فَنُنَبِّئُكُم بِمَا كُنتُمۡ تَعۡمَلُونَ",
+              "translation": "But when He saves them, at once they commit injustice upon the earth without right. O mankind, your injustice is only against yourselves, [being merely] the enjoyment of worldly life. Then to Us is your return, and We will inform you of what you used to do"
+            },
+            {
+              "n": 24,
+              "text": "إِنَّمَا مَثَلُ ٱلۡحَيَوٰةِ ٱلدُّنۡيَا كَمَآءٍ أَنزَلۡنَٰهُ مِنَ ٱلسَّمَآءِ فَٱخۡتَلَطَ بِهِۦ نَبَاتُ ٱلۡأَرۡضِ مِمَّا يَأۡكُلُ ٱلنَّاسُ وَٱلۡأَنۡعَٰمُ حَتَّىٰٓ إِذَآ أَخَذَتِ ٱلۡأَرۡضُ زُخۡرُفَهَا وَٱزَّيَّنَتۡ وَظَنَّ أَهۡلُهَآ أَنَّهُمۡ قَٰدِرُونَ عَلَيۡهَآ أَتَىٰهَآ أَمۡرُنَا لَيۡلًا أَوۡ نَهَارٗا فَجَعَلۡنَٰهَا حَصِيدٗا كَأَن لَّمۡ تَغۡنَ بِٱلۡأَمۡسِۚ كَذَٰلِكَ نُفَصِّلُ ٱلۡأٓيَٰتِ لِقَوۡمٖ يَتَفَكَّرُونَ",
+              "translation": "The example of [this] worldly life is but like rain which We have sent down from the sky that the plants of the earth absorb - [those] from which men and livestock eat - until, when the earth has taken on its adornment and is beautified and its people suppose that they have capability over it, there comes to it Our command by night or by day, and We make it as a harvest, as if it had not flourished yesterday. Thus do We explain in detail the signs for a people who give thought"
+            },
+            {
+              "n": 25,
+              "text": "وَٱللَّهُ يَدۡعُوٓاْ إِلَىٰ دَارِ ٱلسَّلَٰمِ وَيَهۡدِي مَن يَشَآءُ إِلَىٰ صِرَٰطٖ مُّسۡتَقِيمٖ",
+              "translation": "And Allah invites to the Home of Peace and guides whom He wills to a straight path"
+            }
+          ]
+        },
+        {
+          "use": "revisit",
+          "ref": "Quran 17:92–94",
+          "surah": "Al-Isra",
+          "focus": 93,
+          "mark": "زُخۡرُفٍ",
+          "items": [
+            {
+              "n": 92,
+              "text": "أَوۡ تُسۡقِطَ ٱلسَّمَآءَ كَمَا زَعَمۡتَ عَلَيۡنَا كِسَفًا أَوۡ تَأۡتِيَ بِٱللَّهِ وَٱلۡمَلَـٰٓئِكَةِ قَبِيلًا",
+              "translation": "Or you make the heaven fall upon us in fragments as you have claimed or you bring Allah and the angels before [us]"
+            },
+            {
+              "n": 93,
+              "text": "أَوۡ يَكُونَ لَكَ بَيۡتٞ مِّن زُخۡرُفٍ أَوۡ تَرۡقَىٰ فِي ٱلسَّمَآءِ وَلَن نُّؤۡمِنَ لِرُقِيِّكَ حَتَّىٰ تُنَزِّلَ عَلَيۡنَا كِتَٰبٗا نَّقۡرَؤُهُۥۗ قُلۡ سُبۡحَانَ رَبِّي هَلۡ كُنتُ إِلَّا بَشَرٗا رَّسُولٗا",
+              "translation": "Or you have a house of gold or you ascend into the sky. And [even then], we will not believe in your ascension until you bring down to us a book we may read.\" Say, \"Exalted is my Lord! Was I ever but a human messenger"
+            },
+            {
+              "n": 94,
+              "text": "وَمَا مَنَعَ ٱلنَّاسَ أَن يُؤۡمِنُوٓاْ إِذۡ جَآءَهُمُ ٱلۡهُدَىٰٓ إِلَّآ أَن قَالُوٓاْ أَبَعَثَ ٱللَّهُ بَشَرٗا رَّسُولٗا",
+              "translation": "And what prevented the people from believing when guidance came to them except that they said, \"Has Allah sent a human messenger"
+            }
+          ]
+        }
+      ],
+      "verified": false,
+      "also_in": [
+        "6:112",
+        "17:93",
+        "43:35"
+      ]
     },
     {
-     "use": "revisit",
-     "ref": "Quran 17:70–72",
-     "surah": "Al-Isra",
-     "focus": 71,
-     "mark": "فَتِيلٗا",
-     "items": [
-      {
-       "n": 70,
-       "text": "۞وَلَقَدۡ كَرَّمۡنَا بَنِيٓ ءَادَمَ وَحَمَلۡنَٰهُمۡ فِي ٱلۡبَرِّ وَٱلۡبَحۡرِ وَرَزَقۡنَٰهُم مِّنَ ٱلطَّيِّبَٰتِ وَفَضَّلۡنَٰهُمۡ عَلَىٰ كَثِيرٖ مِّمَّنۡ خَلَقۡنَا تَفۡضِيلٗا",
-       "translation": "And We have certainly honored the children of Adam and carried them on the land and sea and provided for them of the good things and preferred them over much of what We have created, with [definite] preference"
-      },
-      {
-       "n": 71,
-       "text": "يَوۡمَ نَدۡعُواْ كُلَّ أُنَاسِۭ بِإِمَٰمِهِمۡۖ فَمَنۡ أُوتِيَ كِتَٰبَهُۥ بِيَمِينِهِۦ فَأُوْلَـٰٓئِكَ يَقۡرَءُونَ كِتَٰبَهُمۡ وَلَا يُظۡلَمُونَ فَتِيلٗا",
-       "translation": "[Mention, O Muhammad], the Day We will call forth every people with their record [of deeds]. Then whoever is given his record in his right hand - those will read their records, and injustice will not be done to them, [even] as much as a thread [inside the date seed]"
-      },
-      {
-       "n": 72,
-       "text": "وَمَن كَانَ فِي هَٰذِهِۦٓ أَعۡمَىٰ فَهُوَ فِي ٱلۡأٓخِرَةِ أَعۡمَىٰ وَأَضَلُّ سَبِيلٗا",
-       "translation": "And whoever is blind in this [life] will be blind in the Hereafter and more astray in way"
-      }
-     ]
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "w0008",
-   "order": 8,
-   "arabic": "صَلْصَالٌ",
-   "transliteration": "ṣalṣāl",
-   "root": "ص-ل-ص-ل",
-   "pos": "noun",
-   "forms": {},
-   "track": "quranic",
-   "meaning_en": "dry clay that rings when struck",
-   "definition_ar": null,
-   "audio": null,
-   "examples": [
-    {
-     "kind": "authentic",
-     "text": "وَلَقَدۡ خَلَقۡنَا ٱلۡإِنسَٰنَ مِن صَلۡصَٰلٖ مِّنۡ حَمَإٖ مَّسۡنُونٖ",
-     "translation": "And We did certainly create man out of clay from an altered black mud",
-     "ref": "Quran 15:26",
-     "mark": "صَلۡصَٰلٖ"
-    }
-   ],
-   "passages": [
-    {
-     "use": "intro",
-     "ref": "Quran 15:25–27",
-     "surah": "Al-Hijr",
-     "focus": 26,
-     "mark": "صَلۡصَٰلٖ",
-     "items": [
-      {
-       "n": 25,
-       "text": "وَإِنَّ رَبَّكَ هُوَ يَحۡشُرُهُمۡۚ إِنَّهُۥ حَكِيمٌ عَلِيمٞ",
-       "translation": "And indeed, your Lord will gather them; indeed, He is Wise and Knowing"
-      },
-      {
-       "n": 26,
-       "text": "وَلَقَدۡ خَلَقۡنَا ٱلۡإِنسَٰنَ مِن صَلۡصَٰلٖ مِّنۡ حَمَإٖ مَّسۡنُونٖ",
-       "translation": "And We did certainly create man out of clay from an altered black mud"
-      },
-      {
-       "n": 27,
-       "text": "وَٱلۡجَآنَّ خَلَقۡنَٰهُ مِن قَبۡلُ مِن نَّارِ ٱلسَّمُومِ",
-       "translation": "And the jinn We created before from scorching fire"
-      }
-     ]
+      "id": "w0007",
+      "order": 7,
+      "arabic": "فَتِيلٌ",
+      "transliteration": "fatīl",
+      "root": "ف-ت-ل",
+      "pos": "noun",
+      "forms": {},
+      "track": "quranic",
+      "meaning_en": "a tiny thread; a trifle",
+      "definition_ar": null,
+      "audio": null,
+      "examples": [
+        {
+          "kind": "authentic",
+          "text": "أَلَمۡ تَرَ إِلَى ٱلَّذِينَ يُزَكُّونَ أَنفُسَهُمۚ بَلِ ٱللَّهُ يُزَكِّي مَن يَشَآءُ وَلَا يُظۡلَمُونَ فَتِيلًا",
+          "translation": "Have you not seen those who claim themselves to be pure? Rather, Allah purifies whom He wills, and injustice is not done to them, [even] as much as a thread [inside a date seed]",
+          "ref": "Quran 4:49",
+          "mark": "فَتِيلًا"
+        }
+      ],
+      "passages": [
+        {
+          "use": "intro",
+          "ref": "Quran 4:48–50",
+          "surah": "An-Nisa",
+          "focus": 49,
+          "mark": "فَتِيلًا",
+          "items": [
+            {
+              "n": 48,
+              "text": "إِنَّ ٱللَّهَ لَا يَغۡفِرُ أَن يُشۡرَكَ بِهِۦ وَيَغۡفِرُ مَا دُونَ ذَٰلِكَ لِمَن يَشَآءُۚ وَمَن يُشۡرِكۡ بِٱللَّهِ فَقَدِ ٱفۡتَرَىٰٓ إِثۡمًا عَظِيمًا",
+              "translation": "Indeed, Allah does not forgive association with Him, but He forgives what is less than that for whom He wills. And he who associates others with Allah has certainly fabricated a tremendous sin"
+            },
+            {
+              "n": 49,
+              "text": "أَلَمۡ تَرَ إِلَى ٱلَّذِينَ يُزَكُّونَ أَنفُسَهُمۚ بَلِ ٱللَّهُ يُزَكِّي مَن يَشَآءُ وَلَا يُظۡلَمُونَ فَتِيلًا",
+              "translation": "Have you not seen those who claim themselves to be pure? Rather, Allah purifies whom He wills, and injustice is not done to them, [even] as much as a thread [inside a date seed]"
+            },
+            {
+              "n": 50,
+              "text": "ٱنظُرۡ كَيۡفَ يَفۡتَرُونَ عَلَى ٱللَّهِ ٱلۡكَذِبَۖ وَكَفَىٰ بِهِۦٓ إِثۡمٗا مُّبِينًا",
+              "translation": "Look how they invent about Allah untruth, and sufficient is that as a manifest sin"
+            }
+          ]
+        },
+        {
+          "use": "revisit",
+          "ref": "Quran 17:70–72",
+          "surah": "Al-Isra",
+          "focus": 71,
+          "mark": "فَتِيلٗا",
+          "items": [
+            {
+              "n": 70,
+              "text": "۞وَلَقَدۡ كَرَّمۡنَا بَنِيٓ ءَادَمَ وَحَمَلۡنَٰهُمۡ فِي ٱلۡبَرِّ وَٱلۡبَحۡرِ وَرَزَقۡنَٰهُم مِّنَ ٱلطَّيِّبَٰتِ وَفَضَّلۡنَٰهُمۡ عَلَىٰ كَثِيرٖ مِّمَّنۡ خَلَقۡنَا تَفۡضِيلٗا",
+              "translation": "And We have certainly honored the children of Adam and carried them on the land and sea and provided for them of the good things and preferred them over much of what We have created, with [definite] preference"
+            },
+            {
+              "n": 71,
+              "text": "يَوۡمَ نَدۡعُواْ كُلَّ أُنَاسِۭ بِإِمَٰمِهِمۡۖ فَمَنۡ أُوتِيَ كِتَٰبَهُۥ بِيَمِينِهِۦ فَأُوْلَـٰٓئِكَ يَقۡرَءُونَ كِتَٰبَهُمۡ وَلَا يُظۡلَمُونَ فَتِيلٗا",
+              "translation": "[Mention, O Muhammad], the Day We will call forth every people with their record [of deeds]. Then whoever is given his record in his right hand - those will read their records, and injustice will not be done to them, [even] as much as a thread [inside the date seed]"
+            },
+            {
+              "n": 72,
+              "text": "وَمَن كَانَ فِي هَٰذِهِۦٓ أَعۡمَىٰ فَهُوَ فِي ٱلۡأٓخِرَةِ أَعۡمَىٰ وَأَضَلُّ سَبِيلٗا",
+              "translation": "And whoever is blind in this [life] will be blind in the Hereafter and more astray in way"
+            }
+          ]
+        }
+      ],
+      "verified": false,
+      "also_in": [
+        "4:77",
+        "17:71"
+      ]
     },
     {
-     "use": "revisit",
-     "ref": "Quran 55:13–15",
-     "surah": "Ar-Rahman",
-     "focus": 14,
-     "mark": "صَلۡصَٰلٖ",
-     "items": [
-      {
-       "n": 13,
-       "text": "فَبِأَيِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
-       "translation": "So which of the favors of your Lord would you deny"
-      },
-      {
-       "n": 14,
-       "text": "خَلَقَ ٱلۡإِنسَٰنَ مِن صَلۡصَٰلٖ كَٱلۡفَخَّارِ",
-       "translation": "He created man from clay like [that of] pottery"
-      },
-      {
-       "n": 15,
-       "text": "وَخَلَقَ ٱلۡجَآنَّ مِن مَّارِجٖ مِّن نَّارٖ",
-       "translation": "And He created the jinn from a smokeless flame of fire"
-      }
-     ]
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "w0009",
-   "order": 9,
-   "arabic": "مِرْصَادٌ",
-   "transliteration": "mirṣād",
-   "root": "ر-ص-د",
-   "pos": "noun",
-   "forms": {},
-   "track": "quranic",
-   "meaning_en": "a place of watching or ambush",
-   "definition_ar": null,
-   "audio": null,
-   "examples": [
-    {
-     "kind": "authentic",
-     "text": "إِنَّ جَهَنَّمَ كَانَتۡ مِرۡصَادٗا",
-     "translation": "Indeed, Hell has been lying in wait",
-     "ref": "Quran 78:21",
-     "mark": "مِرۡصَادٗا"
-    }
-   ],
-   "passages": [
-    {
-     "use": "intro",
-     "ref": "Quran 78:20–22",
-     "surah": "An-Naba",
-     "focus": 21,
-     "mark": "مِرۡصَادٗا",
-     "items": [
-      {
-       "n": 20,
-       "text": "وَسُيِّرَتِ ٱلۡجِبَالُ فَكَانَتۡ سَرَابًا",
-       "translation": "And the mountains are removed and will be [but] a mirage"
-      },
-      {
-       "n": 21,
-       "text": "إِنَّ جَهَنَّمَ كَانَتۡ مِرۡصَادٗا",
-       "translation": "Indeed, Hell has been lying in wait"
-      },
-      {
-       "n": 22,
-       "text": "لِّلطَّـٰغِينَ مَـَٔابٗا",
-       "translation": "For the transgressors, a place of return"
-      }
-     ]
+      "id": "w0008",
+      "order": 8,
+      "arabic": "صَلْصَالٌ",
+      "transliteration": "ṣalṣāl",
+      "root": "ص-ل-ص-ل",
+      "pos": "noun",
+      "forms": {},
+      "track": "quranic",
+      "meaning_en": "dry clay that rings when struck",
+      "definition_ar": null,
+      "audio": null,
+      "examples": [
+        {
+          "kind": "authentic",
+          "text": "وَلَقَدۡ خَلَقۡنَا ٱلۡإِنسَٰنَ مِن صَلۡصَٰلٖ مِّنۡ حَمَإٖ مَّسۡنُونٖ",
+          "translation": "And We did certainly create man out of clay from an altered black mud",
+          "ref": "Quran 15:26",
+          "mark": "صَلۡصَٰلٖ"
+        }
+      ],
+      "passages": [
+        {
+          "use": "intro",
+          "ref": "Quran 15:25–27",
+          "surah": "Al-Hijr",
+          "focus": 26,
+          "mark": "صَلۡصَٰلٖ",
+          "items": [
+            {
+              "n": 25,
+              "text": "وَإِنَّ رَبَّكَ هُوَ يَحۡشُرُهُمۡۚ إِنَّهُۥ حَكِيمٌ عَلِيمٞ",
+              "translation": "And indeed, your Lord will gather them; indeed, He is Wise and Knowing"
+            },
+            {
+              "n": 26,
+              "text": "وَلَقَدۡ خَلَقۡنَا ٱلۡإِنسَٰنَ مِن صَلۡصَٰلٖ مِّنۡ حَمَإٖ مَّسۡنُونٖ",
+              "translation": "And We did certainly create man out of clay from an altered black mud"
+            },
+            {
+              "n": 27,
+              "text": "وَٱلۡجَآنَّ خَلَقۡنَٰهُ مِن قَبۡلُ مِن نَّارِ ٱلسَّمُومِ",
+              "translation": "And the jinn We created before from scorching fire"
+            }
+          ]
+        },
+        {
+          "use": "revisit",
+          "ref": "Quran 55:13–15",
+          "surah": "Ar-Rahman",
+          "focus": 14,
+          "mark": "صَلۡصَٰلٖ",
+          "items": [
+            {
+              "n": 13,
+              "text": "فَبِأَيِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
+              "translation": "So which of the favors of your Lord would you deny"
+            },
+            {
+              "n": 14,
+              "text": "خَلَقَ ٱلۡإِنسَٰنَ مِن صَلۡصَٰلٖ كَٱلۡفَخَّارِ",
+              "translation": "He created man from clay like [that of] pottery"
+            },
+            {
+              "n": 15,
+              "text": "وَخَلَقَ ٱلۡجَآنَّ مِن مَّارِجٖ مِّن نَّارٖ",
+              "translation": "And He created the jinn from a smokeless flame of fire"
+            }
+          ]
+        }
+      ],
+      "verified": false,
+      "also_in": [
+        "15:28",
+        "15:33",
+        "55:14"
+      ]
     },
     {
-     "use": "revisit",
-     "ref": "Quran 89:13–15",
-     "surah": "Al-Fajr",
-     "focus": 14,
-     "mark": "لَبِٱلۡمِرۡصَادِ",
-     "items": [
-      {
-       "n": 13,
-       "text": "فَصَبَّ عَلَيۡهِمۡ رَبُّكَ سَوۡطَ عَذَابٍ",
-       "translation": "So your Lord poured upon them a scourge of punishment"
-      },
-      {
-       "n": 14,
-       "text": "إِنَّ رَبَّكَ لَبِٱلۡمِرۡصَادِ",
-       "translation": "Indeed, your Lord is in observation"
-      },
-      {
-       "n": 15,
-       "text": "فَأَمَّا ٱلۡإِنسَٰنُ إِذَا مَا ٱبۡتَلَىٰهُ رَبُّهُۥ فَأَكۡرَمَهُۥ وَنَعَّمَهُۥ فَيَقُولُ رَبِّيٓ أَكۡرَمَنِ",
-       "translation": "And as for man, when his Lord tries him and [thus] is generous to him and favors him, he says, \"My Lord has honored me"
-      }
-     ]
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "w0010",
-   "order": 10,
-   "arabic": "أَثَاثٌ",
-   "transliteration": "athāth",
-   "root": "أ-ث-ث",
-   "pos": "noun",
-   "forms": {},
-   "track": "quranic",
-   "meaning_en": "furnishings; household goods",
-   "definition_ar": null,
-   "audio": null,
-   "examples": [
-    {
-     "kind": "authentic",
-     "text": "وَٱللَّهُ جَعَلَ لَكُم مِّنۢ بُيُوتِكُمۡ سَكَنٗا وَجَعَلَ لَكُم مِّن جُلُودِ ٱلۡأَنۡعَٰمِ بُيُوتٗا تَسۡتَخِفُّونَهَا يَوۡمَ ظَعۡنِكُمۡ وَيَوۡمَ إِقَامَتِكُمۡ وَمِنۡ أَصۡوَافِهَا وَأَوۡبَارِهَا وَأَشۡعَارِهَآ أَثَٰثٗا وَمَتَٰعًا إِلَىٰ حِينٖ",
-     "translation": "And Allah has made for you from your homes a place of rest and made for you from the hides of the animals tents which you find light on your day of travel and your day of encampment; and from their wool, fur and hair is furnishing and enjoyment for a time",
-     "ref": "Quran 16:80",
-     "mark": "أَثَٰثٗا"
-    }
-   ],
-   "passages": [
-    {
-     "use": "intro",
-     "ref": "Quran 16:79–81",
-     "surah": "An-Nahl",
-     "focus": 80,
-     "mark": "أَثَٰثٗا",
-     "items": [
-      {
-       "n": 79,
-       "text": "أَلَمۡ يَرَوۡاْ إِلَى ٱلطَّيۡرِ مُسَخَّرَٰتٖ فِي جَوِّ ٱلسَّمَآءِ مَا يُمۡسِكُهُنَّ إِلَّا ٱللَّهُۚ إِنَّ فِي ذَٰلِكَ لَأٓيَٰتٖ لِّقَوۡمٖ يُؤۡمِنُونَ",
-       "translation": "Do they not see the birds controlled in the atmosphere of the sky? None holds them up except Allah. Indeed in that are signs for a people who believe"
-      },
-      {
-       "n": 80,
-       "text": "وَٱللَّهُ جَعَلَ لَكُم مِّنۢ بُيُوتِكُمۡ سَكَنٗا وَجَعَلَ لَكُم مِّن جُلُودِ ٱلۡأَنۡعَٰمِ بُيُوتٗا تَسۡتَخِفُّونَهَا يَوۡمَ ظَعۡنِكُمۡ وَيَوۡمَ إِقَامَتِكُمۡ وَمِنۡ أَصۡوَافِهَا وَأَوۡبَارِهَا وَأَشۡعَارِهَآ أَثَٰثٗا وَمَتَٰعًا إِلَىٰ حِينٖ",
-       "translation": "And Allah has made for you from your homes a place of rest and made for you from the hides of the animals tents which you find light on your day of travel and your day of encampment; and from their wool, fur and hair is furnishing and enjoyment for a time"
-      },
-      {
-       "n": 81,
-       "text": "وَٱللَّهُ جَعَلَ لَكُم مِّمَّا خَلَقَ ظِلَٰلٗا وَجَعَلَ لَكُم مِّنَ ٱلۡجِبَالِ أَكۡنَٰنٗا وَجَعَلَ لَكُمۡ سَرَٰبِيلَ تَقِيكُمُ ٱلۡحَرَّ وَسَرَٰبِيلَ تَقِيكُم بَأۡسَكُمۡۚ كَذَٰلِكَ يُتِمُّ نِعۡمَتَهُۥ عَلَيۡكُمۡ لَعَلَّكُمۡ تُسۡلِمُونَ",
-       "translation": "And Allah has made for you, from that which He has created, shadows and has made for you from the mountains, shelters and has made for you garments which protect you from the heat and garments which protect you from your [enemy in] battle. Thus does He complete His favor upon you that you might submit [to Him]"
-      }
-     ]
+      "id": "w0009",
+      "order": 9,
+      "arabic": "مِرْصَادٌ",
+      "transliteration": "mirṣād",
+      "root": "ر-ص-د",
+      "pos": "noun",
+      "forms": {},
+      "track": "quranic",
+      "meaning_en": "a place of watching or ambush",
+      "definition_ar": null,
+      "audio": null,
+      "examples": [
+        {
+          "kind": "authentic",
+          "text": "إِنَّ جَهَنَّمَ كَانَتۡ مِرۡصَادٗا",
+          "translation": "Indeed, Hell has been lying in wait",
+          "ref": "Quran 78:21",
+          "mark": "مِرۡصَادٗا"
+        }
+      ],
+      "passages": [
+        {
+          "use": "intro",
+          "ref": "Quran 78:20–22",
+          "surah": "An-Naba",
+          "focus": 21,
+          "mark": "مِرۡصَادٗا",
+          "items": [
+            {
+              "n": 20,
+              "text": "وَسُيِّرَتِ ٱلۡجِبَالُ فَكَانَتۡ سَرَابًا",
+              "translation": "And the mountains are removed and will be [but] a mirage"
+            },
+            {
+              "n": 21,
+              "text": "إِنَّ جَهَنَّمَ كَانَتۡ مِرۡصَادٗا",
+              "translation": "Indeed, Hell has been lying in wait"
+            },
+            {
+              "n": 22,
+              "text": "لِّلطَّـٰغِينَ مَـَٔابٗا",
+              "translation": "For the transgressors, a place of return"
+            }
+          ]
+        },
+        {
+          "use": "revisit",
+          "ref": "Quran 89:13–15",
+          "surah": "Al-Fajr",
+          "focus": 14,
+          "mark": "لَبِٱلۡمِرۡصَادِ",
+          "items": [
+            {
+              "n": 13,
+              "text": "فَصَبَّ عَلَيۡهِمۡ رَبُّكَ سَوۡطَ عَذَابٍ",
+              "translation": "So your Lord poured upon them a scourge of punishment"
+            },
+            {
+              "n": 14,
+              "text": "إِنَّ رَبَّكَ لَبِٱلۡمِرۡصَادِ",
+              "translation": "Indeed, your Lord is in observation"
+            },
+            {
+              "n": 15,
+              "text": "فَأَمَّا ٱلۡإِنسَٰنُ إِذَا مَا ٱبۡتَلَىٰهُ رَبُّهُۥ فَأَكۡرَمَهُۥ وَنَعَّمَهُۥ فَيَقُولُ رَبِّيٓ أَكۡرَمَنِ",
+              "translation": "And as for man, when his Lord tries him and [thus] is generous to him and favors him, he says, \"My Lord has honored me"
+            }
+          ]
+        }
+      ],
+      "verified": false,
+      "root_family": [
+        {
+          "arabic": "مَرْصَدٌ",
+          "transliteration": "marṣad",
+          "gloss": "place of ambush",
+          "ref": "9:5",
+          "form": "noun of place"
+        },
+        {
+          "arabic": "إِرْصَادٌ",
+          "transliteration": "irṣād",
+          "gloss": "a station",
+          "ref": "9:107",
+          "form": "form IV verbal noun"
+        },
+        {
+          "arabic": "رَصَدٌ",
+          "transliteration": "raṣad",
+          "gloss": "waiting (72:9); a guard (72:27)",
+          "ref": "72:9, 72:27",
+          "form": "noun"
+        }
+      ],
+      "also_in": [
+        "89:14"
+      ]
     },
     {
-     "use": "revisit",
-     "ref": "Quran 19:73–75",
-     "surah": "Maryam",
-     "focus": 74,
-     "mark": "أَثَٰثٗا",
-     "items": [
-      {
-       "n": 73,
-       "text": "وَإِذَا تُتۡلَىٰ عَلَيۡهِمۡ ءَايَٰتُنَا بَيِّنَٰتٖ قَالَ ٱلَّذِينَ كَفَرُواْ لِلَّذِينَ ءَامَنُوٓاْ أَيُّ ٱلۡفَرِيقَيۡنِ خَيۡرٞ مَّقَامٗا وَأَحۡسَنُ نَدِيّٗا",
-       "translation": "And when Our verses are recited to them as clear evidences, those who disbelieve say to those who believe, \"Which of [our] two parties is best in position and best in association"
-      },
-      {
-       "n": 74,
-       "text": "وَكَمۡ أَهۡلَكۡنَا قَبۡلَهُم مِّن قَرۡنٍ هُمۡ أَحۡسَنُ أَثَٰثٗا وَرِءۡيٗا",
-       "translation": "And how many a generation have We destroyed before them who were better in possessions and [outward] appearance"
-      },
-      {
-       "n": 75,
-       "text": "قُلۡ مَن كَانَ فِي ٱلضَّلَٰلَةِ فَلۡيَمۡدُدۡ لَهُ ٱلرَّحۡمَٰنُ مَدًّاۚ حَتَّىٰٓ إِذَا رَأَوۡاْ مَا يُوعَدُونَ إِمَّا ٱلۡعَذَابَ وَإِمَّا ٱلسَّاعَةَ فَسَيَعۡلَمُونَ مَنۡ هُوَ شَرّٞ مَّكَانٗا وَأَضۡعَفُ جُندٗا",
-       "translation": "Say, \"Whoever is in error - let the Most Merciful extend for him an extension [in wealth and time] until, when they see that which they were promised - either punishment [in this world] or the Hour [of resurrection] - they will come to know who is worst in position and weaker in soldiers"
-      }
-     ]
+      "id": "w0010",
+      "order": 10,
+      "arabic": "أَثَاثٌ",
+      "transliteration": "athāth",
+      "root": "أ-ث-ث",
+      "pos": "noun",
+      "forms": {},
+      "track": "quranic",
+      "meaning_en": "furnishings; household goods",
+      "definition_ar": null,
+      "audio": null,
+      "examples": [
+        {
+          "kind": "authentic",
+          "text": "وَٱللَّهُ جَعَلَ لَكُم مِّنۢ بُيُوتِكُمۡ سَكَنٗا وَجَعَلَ لَكُم مِّن جُلُودِ ٱلۡأَنۡعَٰمِ بُيُوتٗا تَسۡتَخِفُّونَهَا يَوۡمَ ظَعۡنِكُمۡ وَيَوۡمَ إِقَامَتِكُمۡ وَمِنۡ أَصۡوَافِهَا وَأَوۡبَارِهَا وَأَشۡعَارِهَآ أَثَٰثٗا وَمَتَٰعًا إِلَىٰ حِينٖ",
+          "translation": "And Allah has made for you from your homes a place of rest and made for you from the hides of the animals tents which you find light on your day of travel and your day of encampment; and from their wool, fur and hair is furnishing and enjoyment for a time",
+          "ref": "Quran 16:80",
+          "mark": "أَثَٰثٗا"
+        }
+      ],
+      "passages": [
+        {
+          "use": "intro",
+          "ref": "Quran 16:79–81",
+          "surah": "An-Nahl",
+          "focus": 80,
+          "mark": "أَثَٰثٗا",
+          "items": [
+            {
+              "n": 79,
+              "text": "أَلَمۡ يَرَوۡاْ إِلَى ٱلطَّيۡرِ مُسَخَّرَٰتٖ فِي جَوِّ ٱلسَّمَآءِ مَا يُمۡسِكُهُنَّ إِلَّا ٱللَّهُۚ إِنَّ فِي ذَٰلِكَ لَأٓيَٰتٖ لِّقَوۡمٖ يُؤۡمِنُونَ",
+              "translation": "Do they not see the birds controlled in the atmosphere of the sky? None holds them up except Allah. Indeed in that are signs for a people who believe"
+            },
+            {
+              "n": 80,
+              "text": "وَٱللَّهُ جَعَلَ لَكُم مِّنۢ بُيُوتِكُمۡ سَكَنٗا وَجَعَلَ لَكُم مِّن جُلُودِ ٱلۡأَنۡعَٰمِ بُيُوتٗا تَسۡتَخِفُّونَهَا يَوۡمَ ظَعۡنِكُمۡ وَيَوۡمَ إِقَامَتِكُمۡ وَمِنۡ أَصۡوَافِهَا وَأَوۡبَارِهَا وَأَشۡعَارِهَآ أَثَٰثٗا وَمَتَٰعًا إِلَىٰ حِينٖ",
+              "translation": "And Allah has made for you from your homes a place of rest and made for you from the hides of the animals tents which you find light on your day of travel and your day of encampment; and from their wool, fur and hair is furnishing and enjoyment for a time"
+            },
+            {
+              "n": 81,
+              "text": "وَٱللَّهُ جَعَلَ لَكُم مِّمَّا خَلَقَ ظِلَٰلٗا وَجَعَلَ لَكُم مِّنَ ٱلۡجِبَالِ أَكۡنَٰنٗا وَجَعَلَ لَكُمۡ سَرَٰبِيلَ تَقِيكُمُ ٱلۡحَرَّ وَسَرَٰبِيلَ تَقِيكُم بَأۡسَكُمۡۚ كَذَٰلِكَ يُتِمُّ نِعۡمَتَهُۥ عَلَيۡكُمۡ لَعَلَّكُمۡ تُسۡلِمُونَ",
+              "translation": "And Allah has made for you, from that which He has created, shadows and has made for you from the mountains, shelters and has made for you garments which protect you from the heat and garments which protect you from your [enemy in] battle. Thus does He complete His favor upon you that you might submit [to Him]"
+            }
+          ]
+        },
+        {
+          "use": "revisit",
+          "ref": "Quran 19:73–75",
+          "surah": "Maryam",
+          "focus": 74,
+          "mark": "أَثَٰثٗا",
+          "items": [
+            {
+              "n": 73,
+              "text": "وَإِذَا تُتۡلَىٰ عَلَيۡهِمۡ ءَايَٰتُنَا بَيِّنَٰتٖ قَالَ ٱلَّذِينَ كَفَرُواْ لِلَّذِينَ ءَامَنُوٓاْ أَيُّ ٱلۡفَرِيقَيۡنِ خَيۡرٞ مَّقَامٗا وَأَحۡسَنُ نَدِيّٗا",
+              "translation": "And when Our verses are recited to them as clear evidences, those who disbelieve say to those who believe, \"Which of [our] two parties is best in position and best in association"
+            },
+            {
+              "n": 74,
+              "text": "وَكَمۡ أَهۡلَكۡنَا قَبۡلَهُم مِّن قَرۡنٍ هُمۡ أَحۡسَنُ أَثَٰثٗا وَرِءۡيٗا",
+              "translation": "And how many a generation have We destroyed before them who were better in possessions and [outward] appearance"
+            },
+            {
+              "n": 75,
+              "text": "قُلۡ مَن كَانَ فِي ٱلضَّلَٰلَةِ فَلۡيَمۡدُدۡ لَهُ ٱلرَّحۡمَٰنُ مَدًّاۚ حَتَّىٰٓ إِذَا رَأَوۡاْ مَا يُوعَدُونَ إِمَّا ٱلۡعَذَابَ وَإِمَّا ٱلسَّاعَةَ فَسَيَعۡلَمُونَ مَنۡ هُوَ شَرّٞ مَّكَانٗا وَأَضۡعَفُ جُندٗا",
+              "translation": "Say, \"Whoever is in error - let the Most Merciful extend for him an extension [in wealth and time] until, when they see that which they were promised - either punishment [in this world] or the Hour [of resurrection] - they will come to know who is worst in position and weaker in soldiers"
+            }
+          ]
+        }
+      ],
+      "verified": false,
+      "also_in": [
+        "19:74"
+      ]
     }
-   ],
-   "verified": false
-  }
- ]
+  ]
 }
